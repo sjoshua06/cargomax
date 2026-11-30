@@ -38,7 +38,8 @@ function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
 
-  const overHero = HERO_ROUTES.has(pathname);
+  const overHero =
+    HERO_ROUTES.has(pathname) || pathname.startsWith("/services/");
   const closeMenu = () => setMenuOpen(false);
 
   // Track only the derived boolean — React skips re-render when it doesn't change.

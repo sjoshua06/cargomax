@@ -188,7 +188,7 @@ export const servicesPreviewContent = {
         "End-to-end import and export documentation, tariff classification, and compliant port clearance.",
       image: "/images/services/customs.jpg",
       alt: "Customs officer inspecting cargo manifest at a container terminal",
-      to: "/services#customs",
+      to: "/services/customs-brokerage",
     },
   ],
 };
