@@ -108,6 +108,13 @@
   overflow: hidden;
 }
 
+/* Dedicated positioning context strictly matching the image box so hub % coordinates
+   stay locked to the exact globe dots on both desktop and mobile viewports. */
+.network-map-canvas {
+  position: relative;
+  width: 100%;
+}
+
 .network-map-image {
   width: 100%;
   height: auto;

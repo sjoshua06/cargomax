@@ -91,38 +91,40 @@ function GlobalNetwork() {
         className={`network-map-stage${visible ? " is-visible" : ""}`}
       >
         <div className="network-map-frame">
-          <img
-            src={mapImage.src}
-            alt={mapImage.alt}
-            width={mapImage.width}
-            height={mapImage.height}
-            loading="lazy"
-            decoding="async"
-            className="network-map-image"
-          />
+          <div className="network-map-canvas">
+            <img
+              src={mapImage.src}
+              alt={mapImage.alt}
+              width={mapImage.width}
+              height={mapImage.height}
+              loading="lazy"
+              decoding="async"
+              className="network-map-image"
+            />
 
-          {hubs.map((hub, index) => (
-            <div
-              key={hub.id}
-              className={`hub-anchor hub-anchor--${hub.placement}${
-                hub.isOrigin ? " is-origin" : ""
-              }`}
-              style={{
-                left: `${hub.x}%`,
-                top: `${hub.y}%`,
-                "--i": index,
-              }}
-            >
-              <span className="hub-dot" aria-hidden="true" />
-              <div className="hub-card">
-                <span className="hub-card__role">{hub.role}</span>
-                <div className="hub-card__title">
-                  {hub.code} — {hub.city}
+            {hubs.map((hub, index) => (
+              <div
+                key={hub.id}
+                className={`hub-anchor hub-anchor--${hub.placement}${
+                  hub.isOrigin ? " is-origin" : ""
+                }`}
+                style={{
+                  left: `${hub.x}%`,
+                  top: `${hub.y}%`,
+                  "--i": index,
+                }}
+              >
+                <span className="hub-dot" aria-hidden="true" />
+                <div className="hub-card">
+                  <span className="hub-card__role">{hub.role}</span>
+                  <div className="hub-card__title">
+                    {hub.code} — {hub.city}
+                  </div>
+                  <span className="hub-card__detail">{hub.detail}</span>
                 </div>
-                <span className="hub-card__detail">{hub.detail}</span>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
 
           {/* Bottom gradient & stats strip */}
           <div className="network-stats-overlay">

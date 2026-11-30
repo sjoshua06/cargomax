@@ -246,3 +246,41 @@ export const trackingPlatformContent = {
     height: 764,
   },
 };
+
+const DEFAULT_FAQ_ANSWER =
+  "In just a few hours—you won't have to wait a full working day. Tell us your origin, destination, commodity, and estimated cargo size, and our routing team will come back with clear options covering shipping mode, transit time, and an all-in landed cost rather than a bare freight quote.";
+
+export const faqContent = {
+  badge: "SEC / 06 FAQ",
+  title: "Answers Before\nYou Ask.",
+  summary:
+    "The questions every new shipper sends us first. Anything else — your coordinator answers within the hour, day or night.",
+  image: {
+    src: "/images/answers/abua.png",
+    alt: "CargoMax logistics coordinator monitoring live container operations at a shipping port",
+    width: 2752,
+    height: 1536,
+  },
+  items: [
+    {
+      id: "Q—01",
+      question: "How fast can you quote a new lane?",
+      answer: DEFAULT_FAQ_ANSWER,
+    },
+    {
+      id: "Q—02",
+      question: "Do you handle customs clearance yourselves?",
+      answer: DEFAULT_FAQ_ANSWER,
+    },
+    {
+      id: "Q—03",
+      question: "What happens if my cargo is delayed?",
+      answer: DEFAULT_FAQ_ANSWER,
+    },
+    {
+      id: "Q—04",
+      question: "Can I track shipments across different carriers?",
+      answer: DEFAULT_FAQ_ANSWER,
+    },
+  ],
+};

@@ -33,19 +33,6 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(10, 21, 41, 0.72) 0%,
-      rgba(10, 21, 41, 0.42) 38%,
-      rgba(10, 21, 41, 0.68) 100%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(16, 31, 60, 0.72) 0%,
-      rgba(16, 31, 60, 0.28) 55%,
-      rgba(16, 31, 60, 0.1) 100%
-    );
 }
 
 /* ---------- Foreground layout ---------- */

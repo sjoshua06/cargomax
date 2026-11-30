@@ -4,6 +4,7 @@ import GlobalNetwork from "../home/GlobalNetwork";
 import ServicesPreview from "../home/ServicesPreview";
 import HowWeWork from "../home/HowWeWork";
 import TrackingWidget from "../home/TrackingWidget";
+import FAQ from "../home/FAQ";
 
 function Home() {
   return (
@@ -14,6 +15,7 @@ function Home() {
       <ServicesPreview />
       <HowWeWork />
       <TrackingWidget />
+      <FAQ />
     </main>
   );
 }
