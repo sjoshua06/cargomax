@@ -2,12 +2,12 @@
  * Incoterm trade-term service pages under Sea Consolidation Services:
  * DDU, DDP, DAP, EXW, FOB, FCA, FAS, CFR, CIF.
  *
- * Images currently use placeholder `/images/services/ocean-freight-shipping.png`
+ * Images currently use placeholder `/images/services/ocean-freight-shipping.webp`
  * and can be swapped per term once dedicated visuals are provided.
  */
 
 const PLACEHOLDER_IMAGE = {
-  src: "/images/services/ocean-freight-shipping.png",
+  src: "/images/services/ocean-freight-shipping.webp",
   alt: "CargoMax sea consolidation container ship and port terminal",
   width: 1200,
   height: 800,
@@ -26,7 +26,7 @@ export const incotermsList = [
     heroSummary:
       "At CargoMax, we understand the complexities involved in global logistics and international trade. Our DDU (Delivery Duty Unpaid) service offers a cost-effective solution for businesses that need to ship goods internationally while maintaining flexibility in managing customs duties and import taxes.",
     image: {
-        src: "/images/services/ddu.jpg",
+        src: "/images/services/ddu.webp",
         alt: "DDU Delivery Duty Unpaid international sea freight",
         width: 1200,
         height: 800,
@@ -143,7 +143,7 @@ export const incotermsList = [
     heroSummary:
       "At CargoMax, we offer comprehensive DDP (Delivery Duty Paid) services to simplify your global shipping needs. Our end-to-end solution ensures that your goods reach their destination with all duties, taxes, and customs clearance processes handled, providing a worry-free experience for both you and your customers.",
     image: {
-        src: "/images/services/ddp.jpg",
+        src: "/images/services/ddp.webp",
         alt: "DDP Delivery Duty Paid",
         width: 1200,
         height: 800,
@@ -259,7 +259,7 @@ export const incotermsList = [
     heroSummary:
       "CargoMax offers DAP (Delivered At Place) services designed to streamline the shipping process, ensuring your goods are delivered to a specific location of your choice with minimal hassle. Our expertise in handling all logistics from origin to the agreed destination ensures your shipments arrive on time and in perfect condition.",
     image: {
-        src: "/images/services/dap.jpg",
+        src: "/images/services/dap.webp",
         alt: "DAP Delivery At Place",
         width: 1200,
         height: 800,
@@ -375,7 +375,7 @@ export const incotermsList = [
     heroSummary:
       "At CargoMax, we provide comprehensive EXW (Ex Works) services that empower your business by giving you control over your shipments right from the point of origin. With our expertise in logistics, we facilitate the smooth handover of goods at the seller’s premises, ensuring a hassle-free transition for your supply chain operations.",
     image: {
-        src: "/images/services/exw.jpg",
+        src: "/images/services/exw.webp",
         alt: "EXW (Ex Works) Services ",
         width: 1200,
         height: 800,
@@ -490,7 +490,7 @@ export const incotermsList = [
     heroSummary:
       "At CargoMax, we offer reliable FOB (Free On Board) services to facilitate your international trade. Our expertise ensures that your goods are safely delivered to the shipping port, ready for transit to their final destination. We handle all the logistics up to the loading of the cargo onto the vessel, providing a seamless experience for your business.",
     image: {
-        src: "/images/services/fob.jpg",
+        src: "/images/services/fob.webp",
         alt: "FOB (Free On Board) Services ",
         width: 1200,
         height: 800,
@@ -606,7 +606,7 @@ export const incotermsList = [
     heroSummary:
       "CargoMax offers FCA (Free Carrier) services that provide flexible and efficient options for your international shipments. Our expertise ensures that your goods are delivered to the designated carrier or location with precision, giving you control over the subsequent logistics process.",
     image: {
-        src: "/images/services/fc.jpeg",
+        src: "/images/services/fc.webp",
         alt: "FCA (Free Carrier) Services ",
         width: 1200,
         height: 800,
@@ -721,7 +721,7 @@ export const incotermsList = [
     heroSummary:
       "CargoMax offers FAS (Free Alongside Ship) services to ensure your goods are safely delivered right up to the port, alongside the vessel. Our meticulous handling and logistics expertise guarantee that your cargo is positioned efficiently for easy loading onto the ship, providing a seamless transition for your international trade.",
     image: {
-        src: "/images/services/fas.jpeg",
+        src: "/images/services/fas.webp",
         alt: "FAS (Free Alondside Ship) Services ",
         width: 1200,
         height: 800,
@@ -837,7 +837,7 @@ export const incotermsList = [
     heroSummary:
       "At CargoMax, we offer CFR (Cost and Freight) services designed to simplify your international shipping process. Our expertise ensures that your goods are safely transported from the port of origin to the destination port, with all freight charges covered by us, providing you with a reliable and efficient solution for global trade.",
     image: {
-        src: "/images/services/caf.jpeg",
+        src: "/images/services/caf.webp",
         alt: "CFR (Cost and Freight) Services",
         width: 1200,
         height: 800,
@@ -952,7 +952,7 @@ export const incotermsList = [
     heroSummary:
       "At CargoMax, we provide reliable CIF (Cost, Insurance, and Freight) services that cover the complete shipping process, from transportation to insurance, ensuring your goods arrive safely at the destination port. Our expertise guarantees a seamless logistics experience, providing peace of mind for your international trade.",
     image: {
-        src: "/images/services/cif.jpg",
+        src: "/images/services/cif.webp",
         alt: "CIF (Cost, Insurance, and Freight) Services",
         width: 1200,
         height: 800,
