@@ -31,18 +31,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(10, 21, 41, 0.72) 0%,
-      rgba(10, 21, 41, 0.42) 45%,
-      rgba(10, 21, 41, 0.82) 100%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(16, 31, 60, 0.55) 0%,
-      rgba(16, 31, 60, 0.18) 100%
-    );
+  
 }
 
 /* ---------- Foreground content ---------- */

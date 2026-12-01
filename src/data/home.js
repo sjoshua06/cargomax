@@ -149,7 +149,7 @@ export const globalNetworkContent = {
 };
 
 export const servicesPreviewContent = {
-  badge: "SEC / 03 Services",
+  badge: "03 Services",
   title: "Every mode, one manifest. Your cargo, handled end to end.",
   summary:
     "Guaranteed space on the Europe-USA corridor, extended worldwide through vetted partner lanes — monitored and rerouted in real time from our network desk.",
@@ -179,7 +179,7 @@ export const servicesPreviewContent = {
         "Secure storage, palletization, inventory control, and distribution aligned with your dispatch schedule.",
       image: "/images/services/warehouse.jpg",
       alt: "Logistics specialist moving palletized cargo inside a warehouse",
-      to: "/services#warehousing",
+      to: "/services/warehousing",
     },
     {
       number: "04",

@@ -10,6 +10,7 @@ const Services = lazy(() => import("./pages/Services"));
 const SeaFreight = lazy(() => import("./pages/SeaFreight"));
 const IncotermDetail = lazy(() => import("./pages/IncotermDetail"));
 const AirFreight = lazy(() => import("./pages/AirFreight"));
+const Warehousing = lazy(() => import("./pages/Warehousing"));
 const CustomsBrokerage = lazy(() => import("./pages/CustomsBrokerage"));
 const Tracking = lazy(() => import("./pages/Tracking"));
 const Contact = lazy(() => import("./pages/Contact"));
@@ -47,6 +48,7 @@ function App() {
           <Route path="/services/sea-freight" element={<SeaFreight />} />
           <Route path="/services/sea-freight/:term" element={<IncotermDetail />} />
           <Route path="/services/air-freight" element={<AirFreight />} />
+          <Route path="/services/warehousing" element={<Warehousing />} />
           <Route path="/services/customs-brokerage" element={<CustomsBrokerage />} />
           <Route path="/tracking" element={<Tracking />} />
           <Route path="/contact" element={<Contact />} />

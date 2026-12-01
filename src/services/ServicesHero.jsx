@@ -37,7 +37,7 @@ function ServicesHero() {
           </div>
 
           <div className="services-hero__right">
-            <p className="services-hero__summary">{summary}</p>
+            <p className="services-hero__summary"></p>
           </div>
         </div>
       </div>

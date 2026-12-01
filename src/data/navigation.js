@@ -53,7 +53,7 @@ export const footerColumns = [
     links: [
       { label: "Sea Freight", to: "/services/sea-freight" },
       { label: "Air Freight", to: "/services/air-freight" },
-      { label: "Warehousing", to: "/services#warehousing" },
+      { label: "Warehousing", to: "/services/warehousing" },
       { label: "Customs Brokerage", to: "/services/customs-brokerage" },
     ],
   },
