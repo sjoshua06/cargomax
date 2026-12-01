@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Globe } from "lucide-react";
 
 import Button from "../components/common/Button";
 import { ServiceEnquiryForm } from "../services/ServiceDetailLayout";
@@ -74,7 +74,7 @@ function IncotermDetail() {
                     SEC / 01 Overview
                   </span>
                 </div>
-                <h2 className="sd-heading">How {item.code} Works</h2>
+                <h2 className="sd-heading">What is {item.code} ({item.name})?</h2>
                 <p className="sd-lead">{item.overview}</p>
               </div>
 
@@ -142,18 +142,113 @@ function IncotermDetail() {
                 </div>
               </div>
 
-              {/* How CargoMax Supports This Term */}
+              {/* Key Features (01 - 05) */}
               <div className="sd-block">
                 <div className="section-badge">
                   <span className="section-badge__dot" aria-hidden="true" />
                   <span className="section-badge__text">
-                    SEC / 03 CargoMax Execution
+                    SEC / 03 Key features
                   </span>
                 </div>
                 <h2 className="sd-heading">
-                  How CargoMax Supports Your {item.code} Shipments
+                  Key Features of Our {item.code} Service
                 </h2>
-                <p className="sd-lead">{item.cargoMaxSupport}</p>
+
+                <div className="sd-included">
+                  <span className="sd-included__label">What&rsquo;s included</span>
+                  {item.features.map((feat, idx) => (
+                    <div
+                      key={feat.number}
+                      className={`sd-included__row${idx === 0 ? " is-first" : ""}`}
+                    >
+                      <span className="sd-included__num">{feat.number}</span>
+                      <div className="sd-included__copy">
+                        <h3 className="sd-included__title">{feat.title}</h3>
+                        <p className="sd-included__desc">{feat.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Business Benefits (3 cards) */}
+              <div className="sd-block">
+                <div className="section-badge">
+                  <span className="section-badge__dot" aria-hidden="true" />
+                  <span className="section-badge__text">
+                    SEC / 04 Business benefits
+                  </span>
+                </div>
+                <h2 className="sd-heading">
+                  How Our {item.code} Service Benefits Your Business
+                </h2>
+
+                <div className="sd-cards-grid sd-cards-grid--three">
+                  {item.benefits.map((card) => (
+                    <article key={card.tag} className="sd-card">
+                      <div className="sd-card__top">
+                        <span className="sd-card__tag">{card.tag}</span>
+                        <h3 className="sd-card__title">{card.title}</h3>
+                      </div>
+                      <p className="sd-card__desc">{card.description}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+
+              {/* Why Choose CargoMax (3 cards) */}
+              <div className="sd-block">
+                <div className="section-badge">
+                  <span className="section-badge__dot" aria-hidden="true" />
+                  <span className="section-badge__text">
+                    SEC / 05 Why CargoMax
+                  </span>
+                </div>
+                <h2 className="sd-heading">
+                  Why Choose CargoMax for Your {item.code} Needs?
+                </h2>
+
+                <div className="sd-cards-grid sd-cards-grid--three">
+                  {item.whyChoose.map((card) => (
+                    <article key={card.tag} className="sd-card">
+                      <div className="sd-card__top">
+                        <span className="sd-card__tag">{card.tag}</span>
+                        <h3 className="sd-card__title">{card.title}</h3>
+                      </div>
+                      <p className="sd-card__desc">{card.description}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+
+              {/* Service Destinations */}
+              <div className="sd-block">
+                <div className="section-badge">
+                  <span className="section-badge__dot" aria-hidden="true" />
+                  <span className="section-badge__text">
+                    SEC / 06 Service destinations
+                  </span>
+                </div>
+                <h2 className="sd-heading">{item.code} Service Destinations</h2>
+                <p className="sd-lead">
+                  CargoMax provides {item.code} services to key international
+                  destinations, including:
+                </p>
+
+                <div className="sd-cards-grid sd-cards-grid--three">
+                  {item.destinations.map((dest) => (
+                    <article key={dest.region} className="sd-card">
+                      <div className="sd-card__top">
+                        <span className="sd-card__tag sd-hub__tag">
+                          <Globe size={13} strokeWidth={2} aria-hidden="true" />
+                          <span>Region</span>
+                        </span>
+                        <h3 className="sd-card__title">{dest.region}</h3>
+                      </div>
+                      <p className="sd-card__desc">{dest.ports}</p>
+                    </article>
+                  ))}
+                </div>
               </div>
 
               {/* Switcher across all 9 Incoterms */}
@@ -182,11 +277,10 @@ function IncotermDetail() {
               {/* Closing CTA */}
               <div className="sd-cta-banner">
                 <h2 className="sd-cta-banner__title">
-                  Ready to Ship on {item.code} Terms?
+                  {item.closingCta.title}
                 </h2>
                 <p className="sd-cta-banner__summary">
-                  Share your origin, destination, and cargo details with our sea
-                  consolidation desk for a tailored {item.code} quote.
+                  {item.closingCta.summary}
                 </p>
                 <div className="sd-cta-banner__action">
                   <Button to="/contact" variant="primary">
@@ -204,7 +298,7 @@ function IncotermDetail() {
                     Sea consolidation desk
                   </span>
                   <p className="sd-highlight-card__title">
-                    {item.title} — LCL &amp; FCL execution
+                    {item.subtitle}
                   </p>
                 </div>
 
