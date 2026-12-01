@@ -344,7 +344,7 @@ export const seaFreightData = {
     summary:
       "Cost-effective LCL and FCL ocean consolidation from India's major CFS hubs to global ports, backed by all standard Incoterm delivery options.",
     image: {
-      src: "images/services/ocean-freight-shipping.png",
+      src: "/images/services/newship.jpg",
       alt: "CargoMax container ship carrying consolidated ocean freight",
       width: 1200,
       height: 800,
