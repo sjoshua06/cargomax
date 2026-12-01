@@ -13,7 +13,10 @@ function IncotermDetail() {
   const { term } = useParams();
   const item = incotermsBySlug[term?.toLowerCase()];
 
-  useDocumentTitle(item ? item.title : "Not Found");
+  useDocumentTitle(
+    item ? item.title : "Not Found",
+    item ? item.heroSummary : undefined
+  );
 
   if (!item) {
     return <NotFound />;

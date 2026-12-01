@@ -8,7 +8,10 @@ import ContactCta from "../contact/ContactCta";
 import "../styles/contact.css";
 
 function Contact() {
-  useDocumentTitle("Contact Us");
+  useDocumentTitle(
+    "Contact Us",
+    "Request a freight quote or contact CargoMax offices in Chennai, Tuticorin, Bangalore, and Mumbai."
+  );
 
   return (
     <main>
