@@ -7,6 +7,7 @@ import Footer from "./components/common/Footer";
 // Route-level code splitting — each page loads its own chunk.
 const Home = lazy(() => import("./pages/Home"));
 const Services = lazy(() => import("./pages/Services"));
+const Warehousing = lazy(() => import("./pages/Warehousing"));
 const CustomsBrokerage = lazy(() => import("./pages/CustomsBrokerage"));
 const Tracking = lazy(() => import("./pages/Tracking"));
 const Contact = lazy(() => import("./pages/Contact"));
@@ -41,6 +42,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/warehousing" element={<Warehousing />} />
           <Route path="/services/customs-brokerage" element={<CustomsBrokerage />} />
           <Route path="/tracking" element={<Tracking />} />
           <Route path="/contact" element={<Contact />} />

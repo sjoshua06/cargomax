@@ -133,6 +133,7 @@ function ServiceDetailLayout({ data }) {
   const {
     hero,
     stats,
+    overview,
     features,
     midImage,
     whyChoose,
@@ -205,7 +206,19 @@ function ServiceDetailLayout({ data }) {
                 ))}
               </div>
 
-              {/* SEC / 01 — Key Features */}
+              {/* Optional Overview block (e.g. "What is Warehousing?") */}
+              {overview ? (
+                <div className="sd-block">
+                  <div className="section-badge">
+                    <span className="section-badge__dot" aria-hidden="true" />
+                    <span className="section-badge__text">{overview.badge}</span>
+                  </div>
+                  <h2 className="sd-heading">{overview.title}</h2>
+                  <p className="sd-lead">{overview.description}</p>
+                </div>
+              ) : null}
+
+              {/* Key Features */}
               <div className="sd-block">
                 <div className="section-badge">
                   <span className="section-badge__dot" aria-hidden="true" />
@@ -290,26 +303,28 @@ function ServiceDetailLayout({ data }) {
                 </div>
               </div>
 
-              {/* SEC / 04 — How This Service Works */}
-              <div className="sd-block">
-                <div className="section-badge">
-                  <span className="section-badge__dot" aria-hidden="true" />
-                  <span className="section-badge__text">{howItWorks.badge}</span>
-                </div>
+              {/* Optional How This Service Works */}
+              {howItWorks ? (
+                <div className="sd-block">
+                  <div className="section-badge">
+                    <span className="section-badge__dot" aria-hidden="true" />
+                    <span className="section-badge__text">{howItWorks.badge}</span>
+                  </div>
 
-                <h2 className="sd-heading">{howItWorks.title}</h2>
-                <p className="sd-lead">{howItWorks.summary}</p>
+                  <h2 className="sd-heading">{howItWorks.title}</h2>
+                  <p className="sd-lead">{howItWorks.summary}</p>
 
-                <div className="sd-steps">
-                  {howItWorks.steps.map((step) => (
-                    <div key={step.tag} className="sd-step">
-                      <span className="sd-step__tag">{step.tag}</span>
-                      <h3 className="sd-step__title">{step.title}</h3>
-                      <p className="sd-step__desc">{step.description}</p>
-                    </div>
-                  ))}
+                  <div className="sd-steps">
+                    {howItWorks.steps.map((step) => (
+                      <div key={step.tag} className="sd-step">
+                        <span className="sd-step__tag">{step.tag}</span>
+                        <h3 className="sd-step__title">{step.title}</h3>
+                        <p className="sd-step__desc">{step.description}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              ) : null}
 
               {/* Closing Get Started banner */}
               <div className="sd-cta-banner">
