@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-const WHITE_LOGO = "logo/logo-png.png";
+const WHITE_LOGO = "/logo/logo-png.png";
 const BLUE_LOGO = "/logo/logo-png.png";
 
 /**

@@ -161,7 +161,7 @@ export const servicesPreviewContent = {
         "FCL and LCL ocean consolidation with contracted carrier space and reliable port-to-port schedules.",
       image: "/images/services/ocean-freight-shipping.png",
       alt: "Container ship transporting ocean freight across open water",
-      to: "/services#sea-freight",
+      to: "/services/sea-freight",
     },
     {
       number: "02",
@@ -170,7 +170,7 @@ export const servicesPreviewContent = {
         "Priority air uplift on scheduled and charter capacity for time-critical shipments worldwide.",
       image: "/images/services/air.jpg",
       alt: "Cargo aircraft flying over stacked shipping containers",
-      to: "/services#air-freight",
+      to: "/services/air-freight",
     },
     {
       number: "03",

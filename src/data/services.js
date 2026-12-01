@@ -1,3 +1,5 @@
+import { incotermsList } from "./incoterms";
+
 /**
  * Content and media config for the Services overview and individual service detail pages.
  */
@@ -173,5 +175,364 @@ export const customsBrokerageData = {
     highlightTag: "Licensed brokerage desk",
     highlightTitle: "Pre-arrival clearance across 120+ countries",
     serviceName: "Customs Brokerage",
+  },
+};
+
+export const airFreightData = {
+  hero: {
+    badge: "SERVICES / 02 — AIR FREIGHT",
+    title: "Air Freight",
+    summary:
+      "High-speed, reliable air freight forwarding connecting your business to global markets with flexible express and consolidated options.",
+    image: {
+      src: "/images/services/air-hero.webp",
+      alt: "Cargo aircraft loading containerized freight on an international airport tarmac",
+      width: 1920,
+      height: 1080,
+    },
+  },
+  stats: [
+    { value: "Express", unit: "& consolidated", label: "Options" },
+    { value: "Airport", unit: "& door-to-door", label: "Delivery" },
+    { value: "50", suffix: "+", unit: "countries", label: "Coverage" },
+  ],
+  features: {
+    badge: "SEC / 01 Key features",
+    title: "Key Features of Our Air Freight Forwarding Service",
+    label: "What's included",
+    items: [
+      {
+        number: "01",
+        title: "Global Airline Network",
+        description:
+          "Through our network of trusted airline partners, we provide dependable air cargo connections to major international hubs.",
+      },
+      {
+        number: "02",
+        title: "Expedited Shipping",
+        description:
+          "Tailored for time-sensitive, urgent, or high-value shipments where transit speed and schedule reliability matter most.",
+      },
+      {
+        number: "03",
+        title: "Flexible Service Options",
+        description:
+          "Choose between priority express air freight and cost-effective consolidated shipments based on your timeline and budget.",
+      },
+      {
+        number: "04",
+        title: "Secure Cargo Handling",
+        description:
+          "Careful handling during pickup, packaging, airport transfer, and transit to minimize risk and protect cargo integrity.",
+      },
+      {
+        number: "05",
+        title: "End-to-End Customs Support",
+        description:
+          "Seamless coordination of air waybills, export/import documentation, and in-house customs brokerage for faster release.",
+      },
+    ],
+  },
+  midImage: {
+    src: "/images/services/air.jpg",
+    alt: "CargoMax air freight shipment being prepared for departure",
+    width: 612,
+    height: 459,
+  },
+  whyChoose: {
+    badge: "SEC / 02 Why CargoMax",
+    title: "Why Choose CargoMax for Your Air Freight Needs?",
+    items: [
+      {
+        tag: "A—01",
+        title: "Reliable Transit Schedules",
+        description:
+          "We match your cargo to dependable carrier schedules so urgent shipments arrive on time without unnecessary layovers.",
+      },
+      {
+        tag: "A—02",
+        title: "Single Point of Contact",
+        description:
+          "From pickup and airline booking to customs clearance and final delivery, one dedicated team manages your entire shipment.",
+      },
+      {
+        tag: "A—03",
+        title: "Cost-Effective Consolidation",
+        description:
+          "Optimize freight spend with consolidated air options when you need faster-than-ocean transit at balanced rates.",
+      },
+      {
+        tag: "A—04",
+        title: "Operations-Verified Visibility",
+        description:
+          "Receive timely milestone updates from pickup through flight departure, arrival, and final delivery.",
+      },
+    ],
+  },
+  benefits: {
+    badge: "SEC / 03 Business benefits",
+    title: "How Our Air Freight Service Benefits Your Business",
+    items: [
+      {
+        tag: "B—01",
+        title: "Faster Time-to-Market",
+        description:
+          "Meet tight production deadlines, seasonal demand, and urgent customer commitments with rapid air transit.",
+      },
+      {
+        tag: "B—02",
+        title: "Lower Inventory Holding",
+        description:
+          "Replenish stock on demand and reduce excess warehousing costs with predictable air freight turnarounds.",
+      },
+      {
+        tag: "B—03",
+        title: "Reduced Transit Risk",
+        description:
+          "Shorter transit windows and strict airport security protocols protect high-value and sensitive goods.",
+      },
+    ],
+  },
+  howItWorks: {
+    badge: "SEC / 04 How this service works",
+    title: "Four stages, end to end.",
+    summary:
+      "A structured air-cargo workflow from booking to final delivery, backed by our in-house customs desk.",
+    steps: [
+      {
+        tag: "Step 01",
+        title: "Book & collect",
+        description:
+          "We confirm flight space, pickup schedule, and service tier (express or consolidated) based on your cargo readiness.",
+      },
+      {
+        tag: "Step 02",
+        title: "Screen & document",
+        description:
+          "Air waybills, commercial invoices, packing lists, and export customs entries are prepared and cleared ahead of departure.",
+      },
+      {
+        tag: "Step 03",
+        title: "Fly & monitor",
+        description:
+          "Your shipment moves on confirmed airline capacity with active milestone monitoring by our operations team.",
+      },
+      {
+        tag: "Step 04",
+        title: "Clear & deliver",
+        description:
+          "Destination customs clearance is completed promptly for airport pickup or direct door-to-door delivery.",
+      },
+    ],
+  },
+  closingCta: {
+    title: "Get Started with CargoMax’s Air Freight Services",
+    summary:
+      "Need fast, dependable air cargo forwarding? Contact our team today to discuss your route, timeline, and shipment requirements.",
+    ctaLabel: "Contact Our Team",
+    ctaTo: "/contact",
+  },
+  sidebar: {
+    highlightTag: "Air freight desk",
+    highlightTitle: "Express & consolidated air cargo worldwide",
+    serviceName: "Air Freight",
+  },
+};
+
+export const seaFreightData = {
+  hero: {
+    badge: "SERVICES / 01 — SEA CONSOLIDATION SERVICES",
+    title: "Sea Consolidation Services",
+    summary:
+      "Cost-effective LCL and FCL ocean consolidation from India's major CFS hubs to global ports, backed by all standard Incoterm delivery options.",
+    image: {
+      src: "/images/services/ocean-freight-shipping.png",
+      alt: "CargoMax container ship carrying consolidated ocean freight",
+      width: 1200,
+      height: 800,
+    },
+  },
+  stats: [
+    { value: "LCL & FCL", unit: "shared & full boxes", label: "Modes" },
+    { value: "4 CFS", unit: "India loading hubs", label: "Origin Hubs" },
+    { value: "9", unit: "Incoterm options", label: "Trade Terms" },
+  ],
+  incoterms: {
+    badge: "SEC / 01 Trade terms",
+    title: "Incoterms & Delivery Services",
+    summary:
+      "Every shipment has different cost, risk, and customs boundaries. Explore our 9 Incoterm service options to find the right fit for your contract.",
+    items: incotermsList,
+  },
+  hubs: {
+    badge: "SEC / 02 Consolidation network",
+    title: "India Loading Hubs & Direct Box Destinations",
+    summary:
+      "Direct container stuffing at four major Indian CFS facilities with scheduled sailings to key international ports.",
+    loadingHubs: [
+      {
+        city: "Chennai",
+        facility: "Triway Container Freight Station (Ponneri High Road, Edayanchavadi)",
+      },
+      {
+        city: "Tuticorin",
+        facility: "St. John ICD – CFS (Periyanayagapuram)",
+      },
+      {
+        city: "Mumbai / Nhava Sheva",
+        facility: "JWR Logistics Pvt. Ltd. (Panvel – JNPT Highway)",
+      },
+      {
+        city: "Bangalore",
+        facility: "Central Warehousing Corporation (CWC) CFS (Whitefield)",
+      },
+    ],
+    destinations: [
+      "Hamburg",
+      "Rotterdam",
+      "London Gateway (UK)",
+      "Felixstowe (UK)",
+      "Genoa",
+      "Jebel Ali",
+      "Singapore",
+      "Colombo",
+      "Shanghai",
+      "Busan",
+    ],
+  },
+  features: {
+    badge: "SEC / 03 Key features",
+    title: "Key Features of Our Sea Consolidation Service",
+    label: "What's included",
+    items: [
+      {
+        number: "01",
+        title: "Cost-Effective Shared Containers (LCL)",
+        description:
+          "Ship smaller cargo volumes without paying for a full container by consolidating with compatible shipments on regular weekly sailings.",
+      },
+      {
+        number: "02",
+        title: "Direct Box Sailings",
+        description:
+          "Direct loading at our India CFS hubs minimizes intermediate transshipment handling and reduces transit delays.",
+      },
+      {
+        number: "03",
+        title: "Full Container Load (FCL)",
+        description:
+          "Dedicated 20ft, 40ft, and high-cube container allocations with reliable carrier space for higher-volume shipments.",
+      },
+      {
+        number: "04",
+        title: "Integrated Customs & Documentation",
+        description:
+          "Bills of lading, shipping bills, certificates of origin, and pre-arrival customs filings handled by our in-house team.",
+      },
+    ],
+  },
+  midImage: {
+    src: "/images/services/ocean-freight-shipping.png",
+    alt: "Consolidated ocean freight containers staged at port terminal",
+    width: 1200,
+    height: 800,
+  },
+  whyChoose: {
+    badge: "SEC / 04 Why CargoMax",
+    title: "Why Choose CargoMax for Sea Consolidation?",
+    items: [
+      {
+        tag: "A—01",
+        title: "4 Strategic India CFS Hubs",
+        description:
+          "Convenient origin drop-off and stuffing across Chennai, Tuticorin, Mumbai (Nhava Sheva), and Bangalore.",
+      },
+      {
+        tag: "A—02",
+        title: "Predictable Weekly Schedules",
+        description:
+          "Consistent cut-offs and direct box services to Europe, the Middle East, and Asia help you plan inventory with confidence.",
+      },
+      {
+        tag: "A—03",
+        title: "All 9 Incoterms Supported",
+        description:
+          "Whether shipping EXW, FOB, CIF, or DDP, we structure documentation and billing around your exact trade terms.",
+      },
+      {
+        tag: "A—04",
+        title: "Single Point of Contact",
+        description:
+          "One dedicated operations team oversees CFS receiving, stuffing, ocean transit, and destination handover.",
+      },
+    ],
+  },
+  benefits: {
+    badge: "SEC / 05 Business benefits",
+    title: "How Sea Consolidation Benefits Your Business",
+    items: [
+      {
+        tag: "B—01",
+        title: "Lower Freight Spend",
+        description:
+          "Pay only for the cubic volume your cargo occupies instead of absorbing unused container space.",
+      },
+      {
+        tag: "B—02",
+        title: "Reduced Cargo Handling",
+        description:
+          "Direct box consolidation cuts down intermediate unpacking and re-stuffing, protecting fragile or high-value goods.",
+      },
+      {
+        tag: "B—03",
+        title: "Flexible Scaling",
+        description:
+          "Move seamlessly from LCL pallets to full FCL containers as your order volumes grow.",
+      },
+    ],
+  },
+  howItWorks: {
+    badge: "SEC / 06 How this service works",
+    title: "Four stages, port to port.",
+    summary:
+      "A clear, repeatable consolidation process from CFS receiving to destination release.",
+    steps: [
+      {
+        tag: "Step 01",
+        title: "Book & receive at CFS",
+        description:
+          "Confirm your Incoterm and volume, then deliver cargo to your nearest CargoMax CFS hub (or request factory pickup).",
+      },
+      {
+        tag: "Step 02",
+        title: "Measure, clear & stuff",
+        description:
+          "Cargo is inspected, cleared through export customs, and securely consolidated into a direct container.",
+      },
+      {
+        tag: "Step 03",
+        title: "Sail & monitor",
+        description:
+          "Container sails on schedule with House Bill of Lading issued and milestone updates provided by our team.",
+      },
+      {
+        tag: "Step 04",
+        title: "Deconsolidate & release",
+        description:
+          "At destination, cargo is unstuffed, cleared per your Incoterm (DDU/DDP/DAP/etc.), and released for delivery.",
+      },
+    ],
+  },
+  closingCta: {
+    title: "Get Started with CargoMax Sea Consolidation",
+    summary:
+      "Ready to ship LCL or FCL? Contact our sea freight desk with your origin, destination, and Incoterm for a tailored schedule and quote.",
+    ctaLabel: "Contact Our Team",
+    ctaTo: "/contact",
+  },
+  sidebar: {
+    highlightTag: "Sea consolidation desk",
+    highlightTitle: "Direct LCL & FCL services from 4 India CFS hubs",
+    serviceName: "Sea Consolidation Services",
   },
 };

@@ -590,6 +590,202 @@
   color: var(--color-muted);
 }
 
+/* ---------- Incoterms 9-card grid & Hubs (Sea Consolidation) ---------- */
+.sd-incoterms-grid {
+  width: 100%;
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.sd-incoterm-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  border: 2px solid var(--color-border);
+  text-decoration: none;
+  gap: 14px;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-normal) var(--ease-standard),
+    transform var(--duration-normal) var(--ease-standard);
+}
+
+.sd-incoterm-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 16px 32px rgba(16, 31, 60, 0.08);
+  transform: translateY(-3px);
+}
+
+.sd-incoterm-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sd-incoterm-card__num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.sd-incoterm-card__code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--color-accent);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(229, 57, 53, 0.08);
+}
+
+.sd-incoterm-card__media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-primary-dark);
+}
+
+.sd-incoterm-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--duration-normal) var(--ease-standard);
+}
+
+.sd-incoterm-card:hover .sd-incoterm-card__img {
+  transform: scale(1.04);
+}
+
+.sd-incoterm-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.sd-incoterm-card__title {
+  color: var(--color-primary);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sd-incoterm-card__desc {
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.sd-incoterm-card__link {
+  margin-top: auto;
+  padding-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.sd-hub__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sd-destinations {
+  width: 100%;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sd-destinations__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sd-destination-pill {
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+/* ---------- Incoterm Detail page helpers ---------- */
+.sd-resp-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sd-resp-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+.sd-resp-item svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--color-accent);
+}
+
+.sd-term-switcher {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sd-term-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.sd-term-pill:hover,
+.sd-term-pill.is-active {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
   .sd-grid {
@@ -600,7 +796,8 @@
     position: static;
   }
 
-  .sd-cards-grid--three {
+  .sd-cards-grid--three,
+  .sd-incoterms-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -629,7 +826,8 @@
   }
 
   .sd-cards-grid--two,
-  .sd-cards-grid--three {
+  .sd-cards-grid--three,
+  .sd-incoterms-grid {
     grid-template-columns: 1fr;
   }
 

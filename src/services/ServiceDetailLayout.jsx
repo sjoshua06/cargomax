@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, MapPin } from "lucide-react";
 
 import Button from "../components/common/Button";
 import FAQ from "../home/FAQ";
@@ -14,7 +14,7 @@ const QUOTE_ENDPOINT = import.meta.env.VITE_QUOTE_ENDPOINT;
  * Sticky enquiry form in the right sidebar — isolated state so typing
  * never re-renders the main service content.
  */
-function ServiceEnquiryForm({ serviceName }) {
+export function ServiceEnquiryForm({ serviceName }) {
   const [status, setStatus] = useState({ type: "idle", message: "" });
 
   async function handleSubmit(e) {
@@ -133,6 +133,8 @@ function ServiceDetailLayout({ data }) {
   const {
     hero,
     stats,
+    incoterms,
+    hubs,
     features,
     midImage,
     whyChoose,
@@ -204,6 +206,110 @@ function ServiceDetailLayout({ data }) {
                   </div>
                 ))}
               </div>
+
+              {/* Optional 9-card Incoterms grid (Sea Consolidation) */}
+              {incoterms ? (
+                <div className="sd-block">
+                  <div className="section-badge">
+                    <span className="section-badge__dot" aria-hidden="true" />
+                    <span className="section-badge__text">{incoterms.badge}</span>
+                  </div>
+
+                  <h2 className="sd-heading">{incoterms.title}</h2>
+                  {incoterms.summary ? (
+                    <p className="sd-lead">{incoterms.summary}</p>
+                  ) : null}
+
+                  <div className="sd-incoterms-grid">
+                    {incoterms.items.map((term) => (
+                      <Link
+                        key={term.slug}
+                        to={`/services/sea-freight/${term.slug}`}
+                        className="sd-incoterm-card"
+                      >
+                        <div className="sd-incoterm-card__top">
+                          <span className="sd-incoterm-card__num">
+                            {term.number}
+                          </span>
+                          <span className="sd-incoterm-card__code">
+                            {term.code}
+                          </span>
+                        </div>
+
+                        <div className="sd-incoterm-card__media">
+                          <img
+                            src={term.image.src}
+                            alt={term.image.alt}
+                            width={term.image.width}
+                            height={term.image.height}
+                            loading="lazy"
+                            decoding="async"
+                            className="sd-incoterm-card__img"
+                          />
+                        </div>
+
+                        <div className="sd-incoterm-card__body">
+                          <h3 className="sd-incoterm-card__title">
+                            {term.name}
+                          </h3>
+                          <p className="sd-incoterm-card__desc">
+                            {term.cardSummary}
+                          </p>
+                          <span className="sd-incoterm-card__link">
+                            <span>View Details</span>
+                            <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
+                          </span>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+
+              {/* Optional CFS Loading Hubs & Destinations (Sea Consolidation) */}
+              {hubs ? (
+                <div className="sd-block">
+                  <div className="section-badge">
+                    <span className="section-badge__dot" aria-hidden="true" />
+                    <span className="section-badge__text">{hubs.badge}</span>
+                  </div>
+
+                  <h2 className="sd-heading">{hubs.title}</h2>
+                  {hubs.summary ? (
+                    <p className="sd-lead">{hubs.summary}</p>
+                  ) : null}
+
+                  <div className="sd-cards-grid sd-cards-grid--two">
+                    {hubs.loadingHubs.map((hub) => (
+                      <article key={hub.city} className="sd-card">
+                        <div className="sd-card__top">
+                          <span className="sd-card__tag sd-hub__tag">
+                            <MapPin size={13} strokeWidth={2} aria-hidden="true" />
+                            <span>CFS Loading Hub</span>
+                          </span>
+                          <h3 className="sd-card__title">{hub.city}</h3>
+                        </div>
+                        <p className="sd-card__desc">{hub.facility}</p>
+                      </article>
+                    ))}
+                  </div>
+
+                  {hubs.destinations?.length ? (
+                    <div className="sd-destinations">
+                      <span className="sd-included__label">
+                        Direct box service destinations
+                      </span>
+                      <ul className="sd-destinations__list">
+                        {hubs.destinations.map((dest) => (
+                          <li key={dest} className="sd-destination-pill">
+                            {dest}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
 
               {/* SEC / 01 — Key Features */}
               <div className="sd-block">

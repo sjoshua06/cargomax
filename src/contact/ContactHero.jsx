@@ -2,14 +2,14 @@ import Container from "../components/common/Container";
 import Button from "../components/common/Button";
 
 /**
- * Contact page hero — background photo (/images/contact/contact-bg.jpg)
+ * Contact page hero — background photo (/images/contact/contact.png)
  * with a dark navy overlay for WCAG AA contrast.
  */
 function ContactHero() {
   return (
     <section className="contact-hero">
       <img
-        src="/images/contact/contact-bg.jpg"
+        src="/images/contact/contact.png"
         alt=""
         className="contact-hero__bg"
         fetchPriority="high"
