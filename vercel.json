@@ -1,62 +1,63 @@
 {
+  "trailingSlash": false,
   "redirects": [
     {
-      "source": "/track-your-shipment/?",
+      "source": "/track-your-shipment",
       "destination": "/tracking",
       "permanent": true
     },
     {
-      "source": "/air-freight-forwarding/?",
+      "source": "/air-freight-forwarding",
       "destination": "/services/air-freight",
       "permanent": true
     },
     {
-      "source": "/sea-consolidation-services/?",
+      "source": "/sea-consolidation-services",
       "destination": "/services/sea-freight",
       "permanent": true
     },
     {
-      "source": "/ddu-delivery-duty-unpaid-services/?",
+      "source": "/ddu-delivery-duty-unpaid-services",
       "destination": "/services/sea-freight/ddu",
       "permanent": true
     },
     {
-      "source": "/ddp-delivery-duty-paid-services/?",
+      "source": "/ddp-delivery-duty-paid-services",
       "destination": "/services/sea-freight/ddp",
       "permanent": true
     },
     {
-      "source": "/dap-delivered-at-place-services/?",
+      "source": "/dap-delivered-at-place-services",
       "destination": "/services/sea-freight/dap",
       "permanent": true
     },
     {
-      "source": "/exw-ex-works-services/?",
+      "source": "/exw-ex-works-services",
       "destination": "/services/sea-freight/exw",
       "permanent": true
     },
     {
-      "source": "/fob-free-on-board-services/?",
+      "source": "/fob-free-on-board-services",
       "destination": "/services/sea-freight/fob",
       "permanent": true
     },
     {
-      "source": "/fca-free-carrier-services/?",
+      "source": "/fca-free-carrier-services",
       "destination": "/services/sea-freight/fca",
       "permanent": true
     },
     {
-      "source": "/fas-free-alongside-ship-services/?",
+      "source": "/fas-free-alongside-ship-services",
       "destination": "/services/sea-freight/fas",
       "permanent": true
     },
     {
-      "source": "/cfr-cost-and-freight-services/?",
+      "source": "/cfr-cost-and-freight-services",
       "destination": "/services/sea-freight/cfr",
       "permanent": true
     },
     {
-      "source": "/cif-cost-insurance-and-freight-services/?",
+      "source": "/cif-cost-insurance-and-freight-services",
       "destination": "/services/sea-freight/cif",
       "permanent": true
     }
