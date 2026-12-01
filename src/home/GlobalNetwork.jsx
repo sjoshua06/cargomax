@@ -139,26 +139,6 @@ function GlobalNetwork() {
             </div>
           </div>
         </div>
-
-        {/* Mobile hub list (shown on narrow screens where floating cards would overlap) */}
-        <div className="container network-mobile-hubs">
-          <div className="network-mobile-grid">
-            {hubs.map((hub) => (
-              <div
-                key={hub.id}
-                className={`hub-card hub-card--static${
-                  hub.isOrigin ? " is-origin" : ""
-                }`}
-              >
-                <span className="hub-card__role">{hub.role}</span>
-                <div className="hub-card__title">
-                  {hub.code} — {hub.city}
-                </div>
-                <span className="hub-card__detail">{hub.detail}</span>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

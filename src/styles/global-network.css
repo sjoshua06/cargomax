@@ -340,11 +340,6 @@
   color: var(--color-text);
 }
 
-/* ---------- Mobile fallback hub grid ---------- */
-.network-mobile-hubs {
-  display: none;
-}
-
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
   .network-head {
@@ -353,12 +348,12 @@
   }
 
   .hub-card {
-    min-width: 160px;
-    padding: 9px 12px;
+    min-width: 150px;
+    padding: 8px 12px;
   }
 
   .hub-card__title {
-    font-size: 14px;
+    font-size: 13.5px;
   }
 
   .hub-card__detail {
@@ -367,54 +362,90 @@
 }
 
 @media (max-width: 760px) {
-  .hub-anchor .hub-card {
+  .network-map-frame {
+    overflow: visible;
+  }
+
+  .network-map-canvas {
+    margin-bottom: 12px;
+  }
+
+  .hub-dot {
+    width: 8px;
+    height: 8px;
+    border-width: 1.5px;
+  }
+
+  .hub-card {
+    min-width: 0;
+    max-width: none;
+    padding: 5px 8px;
+    border-radius: 4px;
+    box-shadow: 0 10px 22px rgba(16, 31, 60, 0.14);
+  }
+
+  .hub-card::after {
+    width: 6px;
+    height: 6px;
+  }
+
+  .hub-anchor--above .hub-card {
+    bottom: 10px;
+  }
+
+  .hub-anchor--above .hub-card::after {
+    bottom: -4px;
+  }
+
+  .hub-anchor--below .hub-card {
+    top: 10px;
+    left: -14px;
+    transform: translate(-50%, -8px) scale(0.95);
+  }
+
+  .network-map-stage.is-visible .hub-anchor--below .hub-card {
+    transform: translate(-50%, 0) scale(1);
+  }
+
+  .hub-anchor--below .hub-card::after {
+    top: -4px;
+    left: calc(50% + 14px);
+  }
+
+  .hub-anchor--below-right .hub-card {
+    left: -10px;
+    top: 10px;
+  }
+
+  .hub-anchor--below-right .hub-card::after {
+    left: 10px;
+    top: -4px;
+  }
+
+  .hub-card__role,
+  .hub-card__detail {
     display: none;
+  }
+
+  .hub-card__title {
+    font-size: 10.5px;
+    line-height: 1.2;
   }
 
   .network-stats-overlay {
     position: static;
-    padding-top: 20px;
-    padding-bottom: 12px;
+    padding-top: 24px;
+    padding-bottom: 8px;
     background: none;
   }
 
   .network-stats-list {
-    justify-content: flex-start;
-    gap: 8px 20px;
-  }
-
-  .network-mobile-hubs {
-    display: block;
-    margin-top: 20px;
-  }
-
-  .network-mobile-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    gap: 12px 16px;
   }
 
-  .hub-card--static {
-    position: static;
-    width: 100%;
-    min-width: 0;
-    max-width: none;
-    opacity: 1;
-    transform: none;
-    box-shadow: 0 6px 20px rgba(16, 31, 60, 0.06);
-  }
-
-  .hub-card--static::after {
-    display: none;
-  }
-
-  .hub-card--static .hub-card__detail {
-    display: block;
-  }
-}
-
-@media (max-width: 480px) {
-  .network-mobile-grid {
-    grid-template-columns: 1fr;
+  .network-stats-item {
+    font-size: 13px;
   }
 }
