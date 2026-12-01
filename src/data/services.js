@@ -344,7 +344,7 @@ export const seaFreightData = {
     summary:
       "Cost-effective LCL and FCL ocean consolidation from India's major CFS hubs to global ports, backed by all standard Incoterm delivery options.",
     image: {
-      src: "/images/services/ocean-freight-shipping.png",
+      src: "images/services/ocean-freight-shipping.png",
       alt: "CargoMax container ship carrying consolidated ocean freight",
       width: 1200,
       height: 800,
@@ -539,8 +539,7 @@ export const warehousingData = {
   hero: {
     badge: "SERVICES / 03 — WAREHOUSING",
     title: "Warehousing",
-    summary:
-      "At CargoMax, we provide state-of-the-art warehousing services that ensure your inventory is stored securely and managed efficiently. Our facilities are equipped to handle a variety of goods, offering flexible storage solutions tailored to your logistics needs. With our expert team and advanced technology, we guarantee optimal storage conditions and smooth distribution for your products.",
+    
     image: {
       src: "/images/broker/mk.jpg",
       alt: "CargoMax specialist managing palletized inventory inside a modern warehouse facility",

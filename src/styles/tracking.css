@@ -25,11 +25,7 @@
 .tracking-hero__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(10, 21, 41, 0.78) 0%,
-    rgba(16, 31, 60, 0.86) 100%
-  );
+  
 }
 
 .tracking-hero__inner {

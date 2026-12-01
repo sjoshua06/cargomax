@@ -72,7 +72,7 @@ export const globalNetworkContent = {
   },
   inlineImages: {
     corridor: {
-      src: "/images/services/ocean-freight-shipping.png",
+      src: "/images/services/.png",
       alt: "Container vessel at sea",
     },
     lane: {

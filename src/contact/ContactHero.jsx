@@ -9,7 +9,7 @@ function ContactHero() {
   return (
     <section className="contact-hero">
       <img
-        src="/images/contact/contact.png"
+        src="images\contact\contact.png"
         alt=""
         className="contact-hero__bg"
         fetchPriority="high"

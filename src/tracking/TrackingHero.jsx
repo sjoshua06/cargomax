@@ -8,7 +8,7 @@ function TrackingHero() {
   return (
     <section className="tracking-hero">
       <img
-        src="/images/tracking/tracking2.jpg"
+        src="/images/tracking/trackingnew.jpg"
         alt=""
         className="tracking-hero__bg"
         fetchPriority="high"
