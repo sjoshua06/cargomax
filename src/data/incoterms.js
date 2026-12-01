@@ -25,7 +25,12 @@ export const incotermsList = [
       "CargoMax delivers your shipment to the destination country while the buyer handles import duties and customs taxes.",
     heroSummary:
       "At CargoMax, we understand the complexities involved in global logistics and international trade. Our DDU (Delivery Duty Unpaid) service offers a cost-effective solution for businesses that need to ship goods internationally while maintaining flexibility in managing customs duties and import taxes.",
-    image: PLACEHOLDER_IMAGE,
+    image: {
+        src: "/images/services/ddu.jpg",
+        alt: "DDU Delivery Duty Unpaid international sea freight",
+        width: 1200,
+        height: 800,
+  },
     overview:
       "DDU is an international shipping term where CargoMax arranges for the shipment and delivery of your goods to the destination country, but without handling the customs duties, taxes, or other import fees. Under DDU, the buyer is responsible for clearing the goods through customs and paying all applicable charges upon arrival.",
     riskTransfer:
@@ -137,7 +142,12 @@ export const incotermsList = [
       "End-to-end delivery with transportation, customs clearance, duties, and taxes handled for a worry-free experience.",
     heroSummary:
       "At CargoMax, we offer comprehensive DDP (Delivery Duty Paid) services to simplify your global shipping needs. Our end-to-end solution ensures that your goods reach their destination with all duties, taxes, and customs clearance processes handled, providing a worry-free experience for both you and your customers.",
-    image: PLACEHOLDER_IMAGE,
+    image: {
+        src: "/images/services/ddp.jpg",
+        alt: "DDP Delivery Duty Paid",
+        width: 1200,
+        height: 800,
+  },
     overview:
       "DDP is an international shipping term where CargoMax takes full responsibility for delivering your goods to the recipient’s location, covering all the costs involved in the process, including transportation, customs clearance, duties, and taxes. With our DDP service, you can rest assured that your cargo will be delivered without any hidden costs or delays.",
     riskTransfer:
@@ -248,7 +258,12 @@ export const incotermsList = [
       "We manage all transportation from origin to the agreed destination, while the buyer handles import clearance and duties.",
     heroSummary:
       "CargoMax offers DAP (Delivered At Place) services designed to streamline the shipping process, ensuring your goods are delivered to a specific location of your choice with minimal hassle. Our expertise in handling all logistics from origin to the agreed destination ensures your shipments arrive on time and in perfect condition.",
-    image: PLACEHOLDER_IMAGE,
+    image: {
+        src: "/images/services/dap.jpg",
+        alt: "DAP Delivery At Place",
+        width: 1200,
+        height: 800,
+  },
     overview:
       "DAP is an international shipping term where CargoMax takes care of all transportation arrangements to deliver your goods to the specified location in the destination country. The buyer is only responsible for handling customs clearance and paying any duties or taxes upon arrival. This service provides greater control over the delivery process while minimizing the logistics burden on your end.",
     riskTransfer:
@@ -359,7 +374,12 @@ export const incotermsList = [
       "Goods are made available at the seller’s premises while the buyer controls pickup, export clearance, and onward shipping.",
     heroSummary:
       "At CargoMax, we provide comprehensive EXW (Ex Works) services that empower your business by giving you control over your shipments right from the point of origin. With our expertise in logistics, we facilitate the smooth handover of goods at the seller’s premises, ensuring a hassle-free transition for your supply chain operations.",
-    image: PLACEHOLDER_IMAGE,
+    image: {
+        src: "/images/services/exw.jpg",
+        alt: "EXW (Ex Works) Services ",
+        width: 1200,
+        height: 800,
+  },
     overview:
       "EXW is an international shipping term where the seller makes the goods available at their premises (factory, warehouse, etc.), and the buyer is responsible for all costs and logistics associated with transporting the goods to their final destination. This includes loading, shipping, customs clearance, duties, and delivery.",
     riskTransfer:
@@ -469,7 +489,12 @@ export const incotermsList = [
       "We transport cargo to the port of shipment and load it onto the vessel; risk and ocean freight transfer to the buyer on board.",
     heroSummary:
       "At CargoMax, we offer reliable FOB (Free On Board) services to facilitate your international trade. Our expertise ensures that your goods are safely delivered to the shipping port, ready for transit to their final destination. We handle all the logistics up to the loading of the cargo onto the vessel, providing a seamless experience for your business.",
-    image: PLACEHOLDER_IMAGE,
+    image: {
+        src: "/images/services/fob.jpg",
+        alt: "FOB (Free On Board) Services ",
+        width: 1200,
+        height: 800,
+  },
     overview:
       "FOB is an international shipping term where the seller is responsible for transporting the goods to the port of shipment and loading them onto the vessel. Once the cargo is on board, all risks and costs transfer to the buyer, who is then responsible for transportation, insurance, and any further costs.",
     riskTransfer:
@@ -580,7 +605,12 @@ export const incotermsList = [
       "Goods are delivered export-cleared to the agreed carrier or terminal, giving the buyer control over onward logistics.",
     heroSummary:
       "CargoMax offers FCA (Free Carrier) services that provide flexible and efficient options for your international shipments. Our expertise ensures that your goods are delivered to the designated carrier or location with precision, giving you control over the subsequent logistics process.",
-    image: PLACEHOLDER_IMAGE,
+    image: {
+        src: "/images/services/fc.jpeg",
+        alt: "FCA (Free Carrier) Services ",
+        width: 1200,
+        height: 800,
+  },
     overview:
       "FCA is an international shipping term where the seller is responsible for delivering the goods to a specific carrier, location, or terminal, as agreed upon by both parties. Once the cargo is delivered to the carrier, all risks and costs transfer to the buyer, who is then responsible for transportation, insurance, and any further expenses.",
     riskTransfer:
@@ -690,7 +720,12 @@ export const incotermsList = [
       "Cargo is delivered to the port and positioned alongside the vessel; loading, ocean freight, and insurance transfer to the buyer.",
     heroSummary:
       "CargoMax offers FAS (Free Alongside Ship) services to ensure your goods are safely delivered right up to the port, alongside the vessel. Our meticulous handling and logistics expertise guarantee that your cargo is positioned efficiently for easy loading onto the ship, providing a seamless transition for your international trade.",
-    image: PLACEHOLDER_IMAGE,
+    image: {
+        src: "/images/services/fas.jpeg",
+        alt: "FAS (Free Alondside Ship) Services ",
+        width: 1200,
+        height: 800,
+  },
     overview:
       "FAS is an international shipping term where the seller is responsible for delivering the goods to a specific port and placing them alongside the vessel. From this point onwards, all costs, risks, and responsibilities for loading, transportation, and insurance transfer to the buyer.",
     riskTransfer:
@@ -801,7 +836,12 @@ export const incotermsList = [
       "Seller covers ocean freight charges to the destination port while risk transfers once loaded on board at origin.",
     heroSummary:
       "At CargoMax, we offer CFR (Cost and Freight) services designed to simplify your international shipping process. Our expertise ensures that your goods are safely transported from the port of origin to the destination port, with all freight charges covered by us, providing you with a reliable and efficient solution for global trade.",
-    image: PLACEHOLDER_IMAGE,
+    image: {
+        src: "/images/services/caf.jpeg",
+        alt: "CFR (Cost and Freight) Services",
+        width: 1200,
+        height: 800,
+  },
     overview:
       "CFR is an international shipping term where the seller is responsible for the cost of transporting the goods to the port of destination. While the seller covers the freight charges, the risk and responsibility for the goods transfer to the buyer once the cargo is loaded onto the vessel at the port of origin.",
     riskTransfer:
@@ -911,7 +951,12 @@ export const incotermsList = [
       "Covers export clearance, ocean freight, and marine insurance coverage up to the destination port.",
     heroSummary:
       "At CargoMax, we provide reliable CIF (Cost, Insurance, and Freight) services that cover the complete shipping process, from transportation to insurance, ensuring your goods arrive safely at the destination port. Our expertise guarantees a seamless logistics experience, providing peace of mind for your international trade.",
-    image: PLACEHOLDER_IMAGE,
+    image: {
+        src: "/images/services/cif.jpg",
+        alt: "CIF (Cost, Insurance, and Freight) Services",
+        width: 1200,
+        height: 800,
+  },
     overview:
       "CIF is an international shipping term where the seller is responsible for the cost of transporting the goods to the destination port, including freight charges and insurance. The insurance coverage protects the goods during transit, giving you added security against potential risks. Once the cargo reaches the destination port, all risks and responsibilities transfer to the buyer.",
     riskTransfer:
