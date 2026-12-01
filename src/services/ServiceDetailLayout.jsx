@@ -43,16 +43,35 @@ export function ServiceEnquiryForm({ serviceName }) {
 
     setStatus({ type: "loading", message: "Sending request…" });
     try {
+      const honey = data.get("_honey")?.toString() ?? "";
       const res = await fetch(QUOTE_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ service: serviceName, name, email, note }),
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          service: serviceName,
+          name,
+          email,
+          note,
+          _honey: honey,
+          _subject: `${serviceName} Request — ${name}`,
+          _replyto: email,
+          _template: "table",
+        }),
       });
       if (!res.ok) throw new Error(String(res.status));
+
+      const resData = await res.json().catch(() => null);
+      if (resData && (resData.success === false || resData.success === "false")) {
+        throw new Error(resData.message || "Submission rejected");
+      }
+
       form.reset();
       setStatus({
         type: "success",
-        message: "Thank you — our brokerage desk will reply shortly.",
+        message: "Thank you — our team will reply shortly.",
       });
     } catch {
       setStatus({
@@ -107,6 +126,15 @@ export function ServiceEnquiryForm({ serviceName }) {
           required
         />
       </div>
+
+      <input
+        type="text"
+        name="_honey"
+        className="visually-hidden"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
 
       <button
         type="submit"
