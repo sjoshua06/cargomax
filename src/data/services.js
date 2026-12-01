@@ -8,7 +8,7 @@ export const servicesHeroContent = {
   badge: "02 Services",
   title: "Cargo that travels seamlessly according to your timeline.",
   image: {
-    src: "/images/sp/pic.png",
+    src: "/images/sp/pic.webp",
     alt: "Aerial view of a multimodal container port, cargo airport runway, and freight highway network at sunset",
     width: 2048,
     height: 1144,
@@ -22,7 +22,7 @@ export const customsBrokerageData = {
     summary:
       "In-house licensed brokerage on every corridor we run, with entries filed and duty settled before the cargo arrives.",
     image: {
-      src: "/images/broker/b.png",
+      src: "/images/broker/b.webp",
       alt: "Trusted customs brokerage partnership set against an international shipping container terminal",
       width: 1920,
       height: 1080,
@@ -71,7 +71,7 @@ export const customsBrokerageData = {
     ],
   },
   midImage: {
-    src: "/images/services/customs.jpg",
+    src: "/images/services/customs.webp",
     alt: "Customs broker reviewing shipment manifest at a container port",
     width: 1200,
     height: 800,
@@ -344,7 +344,7 @@ export const seaFreightData = {
     summary:
       "Cost-effective LCL and FCL ocean consolidation from India's major CFS hubs to global ports, backed by all standard Incoterm delivery options.",
     image: {
-      src: "/images/services/newship.jpg",
+      src: "/images/services/newship.webp",
       alt: "CargoMax container ship carrying consolidated ocean freight",
       width: 1200,
       height: 800,
@@ -541,7 +541,7 @@ export const warehousingData = {
     title: "Warehousing",
     
     image: {
-      src: "/images/broker/mk.jpg",
+      src: "/images/broker/mk.webp",
       alt: "CargoMax specialist managing palletized inventory inside a modern warehouse facility",
       width: 1200,
       height: 800,

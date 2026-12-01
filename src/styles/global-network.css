@@ -119,7 +119,7 @@
   width: 100%;
   height: auto;
   display: block;
-  /* Blends the pure white background of gloabe.png into #F3F5F8 seamlessly */
+  /* Blends the pure white background of gloabe.webp into #F3F5F8 seamlessly */
   mix-blend-mode: multiply;
   opacity: 0;
   transform: translateY(20px) scale(0.985);

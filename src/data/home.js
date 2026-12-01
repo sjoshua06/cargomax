@@ -22,7 +22,7 @@ export const trustedCompanies = {
       number: "01",
       title: "JCTRANS",
       description: "We’re a trusted logistics provider with a global reach, proudly registered on JC Trans. Connect with us for reliable and efficient freight forwarding solutions..",
-      src: "/images/companies/jctrans.png",
+      src: "/images/companies/jctrans.webp",
       width: 444,
       height: 250,
     },
@@ -30,7 +30,7 @@ export const trustedCompanies = {
       number: "02",
       title: "WCAworld",
       description: "WCAworld is the world’s largest and most powerful network of independent freight forwarders, with over 13,356 member offices in 197 countries worldwide.",
-      src: "/images/companies/logo_wcaworld.png",
+      src: "/images/companies/logo_wcaworld.webp",
       width: 350,
       height: 130,
     },
@@ -38,7 +38,7 @@ export const trustedCompanies = {
       number: "03",
       title: "MSME",
       description: "We’re proud to be an MSME-certified enterprise, dedicated to innovation and growth. Partner with us to experience the dynamism of Indian micro, small, and medium businesses.",
-      src: "/images/companies/msme.png",
+      src: "/images/companies/msme.webp",
       width: 1280,
       height: 540,
     },
@@ -46,7 +46,7 @@ export const trustedCompanies = {
       number: "04",
       title: "MTO",
       description: "We’re a licensed and MTO-registered transportation company, committed to safe and compliant operations. Count on us for your cargo needs.",
-      src: "/images/companies/mto.jpg",
+      src: "/images/companies/mto.webp",
       width: 300,
       height: 300,
       trimBorder: true,
@@ -55,7 +55,7 @@ export const trustedCompanies = {
       number: "05",
       title: "Neptune Consol",
       description: "Proudly a registered member of the NEPTUNE Network – Connecting globally for seamless NVOCC & LCL cargo solutions.",
-      src: "/images/companies/neptune.png",
+      src: "/images/companies/neptune.webp",
       width: 531,
       height: 116,
     },
@@ -72,21 +72,21 @@ export const globalNetworkContent = {
   },
   inlineImages: {
     corridor: {
-      src: "/images/services/cif.jpg",
+      src: "/images/services/cif.webp",
       alt: "Container vessel at sea",
     },
     lane: {
-      src: "/images/services/warehouse.jpg",
+      src: "/images/services/warehouse.webp",
       alt: "CargoMax warehousing operations",
     },
   },
   mapImage: {
-    src: "/images/globe/gloabe.png",
+    src: "/images/globe/gloabe.webp",
     alt: "Dotted globe map showing CargoMax trade lanes from Chennai to Colombo, Singapore, Dubai and Europe",
     width: 2760,
     height: 1536,
   },
-  // Exact percentage coordinates matching the orange hub markers on gloabe.png
+  // Exact percentage coordinates matching the orange hub markers on gloabe.webp
   hubs: [
     {
       id: "europe",
@@ -159,7 +159,7 @@ export const servicesPreviewContent = {
       title: "Ocean Freight",
       description:
         "FCL and LCL ocean consolidation with contracted carrier space and reliable port-to-port schedules.",
-      image: "/images/services/ocean-freight-shipping.png",
+      image: "/images/services/ocean-freight-shipping.webp",
       alt: "Container ship transporting ocean freight across open water",
       to: "/services/sea-freight",
     },
@@ -168,7 +168,7 @@ export const servicesPreviewContent = {
       title: "Air Freight",
       description:
         "Priority air uplift on scheduled and charter capacity for time-critical shipments worldwide.",
-      image: "/images/services/air.jpg",
+      image: "/images/services/air.webp",
       alt: "Cargo aircraft flying over stacked shipping containers",
       to: "/services/air-freight",
     },
@@ -177,7 +177,7 @@ export const servicesPreviewContent = {
       title: "Warehousing",
       description:
         "Secure storage, palletization, inventory control, and distribution aligned with your dispatch schedule.",
-      image: "/images/services/warehouse.jpg",
+      image: "/images/services/warehouse.webp",
       alt: "Logistics specialist moving palletized cargo inside a warehouse",
       to: "/services/warehousing",
     },
@@ -186,7 +186,7 @@ export const servicesPreviewContent = {
       title: "Customs Brokerage",
       description:
         "End-to-end import and export documentation, tariff classification, and compliant port clearance.",
-      image: "/images/services/customs.jpg",
+      image: "/images/services/customs.webp",
       alt: "Customs officer inspecting cargo manifest at a container terminal",
       to: "/services/customs-brokerage",
     },
@@ -208,7 +208,7 @@ export const howWeWorkContent = {
       title: "Plan",
       description:
         "Send us your shipment specs, and we’ll deliver a complete routing plan—covering transport mode, transit window, and total landed cost—within 24 business hours.",
-      image: "/images/working/plan.png",
+      image: "/images/working/plan.webp",
       alt: "CargoMax specialists planning a shipment route and landed cost quote",
     },
     {
@@ -216,7 +216,7 @@ export const howWeWorkContent = {
       title: "Move",
       description:
         "We secure cargo space, handle all paperwork, and complete pre-arrival customs clearance while you monitor every milestone in real time.",
-      image: "/images/working/move.png",
+      image: "/images/working/move.webp",
       alt: "Operations desk managing freight documentation and live shipment milestones",
     },
     {
@@ -224,7 +224,7 @@ export const howWeWorkContent = {
       title: "Deliver",
       description:
         "Doorstep final-mile drop-off with verified proof of delivery, wrapped up in one clear, all-inclusive invoice with zero surprise fees.",
-      image: "/images/working/deliver.png",
+      image: "/images/working/deliver.webp",
       alt: "CargoMax delivery specialist capturing digital proof of delivery at the doorstep",
     },
   ],
@@ -240,7 +240,7 @@ export const trackingPlatformContent = {
     to: "/tracking",
   },
   image: {
-    src: "/images/tracking-preview/shipment-status.jpg",
+    src: "/images/tracking-preview/shipment-status.webp",
     alt: "CargoMax shipment tracking panel showing container number, vessel, live position, customs clearance, ETA and schedule status",
     width: 1024,
     height: 764,
@@ -256,7 +256,7 @@ export const faqContent = {
   summary:
     "The questions every new shipper sends us first. Anything else — your coordinator answers within the hour, day or night.",
   image: {
-    src: "/images/answers/abua.png",
+    src: "/images/answers/abua.webp",
     alt: "CargoMax logistics coordinator monitoring live container operations at a shipping port",
     width: 2752,
     height: 1536,
