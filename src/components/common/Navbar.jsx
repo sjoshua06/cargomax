@@ -1,35 +1,16 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { Menu, X, Ship, Warehouse, Globe } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 import Logo from "./Logo";
 import Button from "./Button";
-import { mainNavLinks, quoteCta, utilityItems } from "../../data/navigation";
+import { mainNavLinks, quoteCta } from "../../data/navigation";
 import "../../styles/navbar.css";
 
 // Routes whose top section is a full-bleed dark hero (video / image).
-// On these routes the navbar starts transparent and turns white on scroll.
 const HERO_ROUTES = new Set(["/", "/services", "/contact", "/tracking"]);
 
 const SCROLL_THRESHOLD = 24;
-
-const UTILITY_ICONS = { ship: Ship, warehouse: Warehouse, globe: Globe };
-
-// Static markup hoisted out of the component — never re-created on render.
-const utilityBar = (
-  <div className="utility-bar" role="note">
-    {utilityItems.map(({ icon, text }, i) => {
-      const Icon = UTILITY_ICONS[icon];
-      return (
-        <div key={text} className={`utility-item ${i > 0 ? "hide-mobile" : ""}`}>
-          {i > 0 ? <span className="utility-divider" aria-hidden="true" /> : null}
-          <Icon size={16} strokeWidth={1.75} className="utility-icon" aria-hidden="true" />
-          <span>{text}</span>
-        </div>
-      );
-    })}
-  </div>
-);
 
 const navLinkClass = ({ isActive }) => `nav-link${isActive ? " is-active" : ""}`;
 
@@ -89,8 +70,6 @@ function Navbar() {
 
   return (
     <header className={headerClass}>
-      {utilityBar}
-
       <div className="navbar">
         <div className="container nav-inner">
           <Logo variant="swap" onClick={closeMenu} />

@@ -26,9 +26,9 @@
   /* Layout */
   --container-width: 1200px;
   --page-gutter: clamp(1rem, 4vw, 2.5rem);
-  --utility-bar-height: 40px;
+  --utility-bar-height: 0px;
   --navbar-height: 108px;
-  --header-total-height: calc(var(--utility-bar-height) + var(--navbar-height));
+  --header-total-height: var(--navbar-height);
 
   /* Shape */
   --radius-sm: 6px;
@@ -46,6 +46,5 @@
 @media (max-width: 900px) {
   :root {
     --navbar-height: 92px;
-    --utility-bar-height: 36px;
   }
 }

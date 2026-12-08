@@ -10,66 +10,21 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 1000;
-  transition: transform var(--duration-normal) var(--ease-standard);
-}
-
-.site-header.is-scrolled:not(.is-open) {
-  transform: translateY(calc(-1 * var(--utility-bar-height)));
-}
-
-/* ---------- Utility bar ---------- */
-.utility-bar {
-  height: var(--utility-bar-height);
-  padding: 0 var(--page-gutter);
-  background: var(--color-primary-dark);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-white-80);
-  overflow: hidden;
-}
-
-.utility-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-}
-
-.utility-icon {
-  color: var(--color-accent);
-  flex-shrink: 0;
-}
-
-.utility-divider {
-  width: 1px;
-  height: 14px;
-  margin-right: 16px;
-  background: var(--color-white-16);
 }
 
 /* ---------- Navbar ---------- */
 .navbar {
   height: var(--navbar-height);
-  background: var(--color-primary);
-  
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 6px 24px rgba(16, 31, 60, 0.08);
   transition:
     background-color var(--duration-normal) var(--ease-standard),
     border-color var(--duration-normal) var(--ease-standard),
     box-shadow var(--duration-normal) var(--ease-standard);
 }
 
-.site-header.is-transparent:not(.is-open) .navbar {
-  background: linear-gradient(180deg, rgba(10, 21, 41, 0.55) 0%, rgba(10, 21, 41, 0) 100%);
-  border-bottom-color: transparent;
-}
-
+.site-header.is-transparent:not(.is-open) .navbar,
 .site-header.is-scrolled:not(.is-open) .navbar {
   background: var(--color-white);
   border-bottom-color: var(--color-border);
@@ -111,51 +66,30 @@
   filter: saturate(1.14) contrast(1.06);
 }
 
-/* Swap mode in Navbar: white at rest (or when mobile menu is open), blue when scrolled */
+/* Swap mode in Navbar: plain dark/blue logo at all times */
 .brand-link--swap .brand-logo--light {
-  opacity: 1;
+  opacity: 0;
 }
 
 .brand-link--swap .brand-logo--dark {
-  opacity: 0;
-}
-
-.site-header.is-scrolled:not(.is-open) .brand-link--swap .brand-logo--light {
-  opacity: 0;
-}
-
-.site-header.is-scrolled:not(.is-open) .brand-link--swap .brand-logo--dark {
   opacity: 1;
 }
 
-/* ---------- Glass link pill ---------- */
+/* ---------- Plain nav links (matches scrolled state) ---------- */
 .nav-menu {
   display: flex;
   align-items: center;
   gap: 32px;
-  padding: 10px 24px;
+  padding: 10px 0;
   border-radius: var(--radius-sm);
-  background: var(--color-white-08);
-  border: 1px solid var(--color-white-08);
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
-  transition:
-    background-color var(--duration-normal) var(--ease-standard),
-    border-color var(--duration-normal) var(--ease-standard);
-}
-
-.site-header.is-scrolled .nav-menu {
   background: transparent;
-  border-color: transparent;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  padding-inline: 0;
+  border: 1px solid transparent;
 }
 
 .nav-link {
   position: relative;
   padding-bottom: 4px;
-  color: var(--color-white-80);
+  color: var(--color-muted);
   font-size: 15px;
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -184,7 +118,7 @@
 
 .nav-link:hover,
 .nav-link.is-active {
-  color: var(--color-white);
+  color: var(--color-primary);
 }
 
 .nav-link.is-active {
@@ -195,15 +129,6 @@
 .nav-link.is-active::after {
   opacity: 1;
   transform: translateX(0);
-}
-
-.site-header.is-scrolled .nav-link {
-  color: var(--color-muted);
-}
-
-.site-header.is-scrolled .nav-link:hover,
-.site-header.is-scrolled .nav-link.is-active {
-  color: var(--color-primary);
 }
 
 /* ---------- Actions ---------- */
@@ -220,19 +145,13 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--color-white-16);
-  background: var(--color-white-08);
-  color: var(--color-white);
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+  color: var(--color-primary);
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-standard),
     color var(--duration-fast) var(--ease-standard);
-}
-
-.site-header.is-scrolled:not(.is-open) .menu-toggle {
-  border-color: var(--color-border);
-  background: var(--color-background);
-  color: var(--color-primary);
 }
 
 /* ---------- Mobile menu ---------- */
@@ -326,12 +245,6 @@
   .mobile-cta {
     margin-top: 32px;
     align-self: flex-start;
-  }
-}
-
-@media (max-width: 640px) {
-  .utility-item.hide-mobile {
-    display: none;
   }
 }
 
