@@ -219,7 +219,7 @@
   border-bottom: 1px solid var(--color-border);
 }
 
-/* Placement: above the dot */
+/* Placement: above the dot (centered) */
 .hub-anchor--above .hub-card {
   left: 0;
   bottom: 18px;
@@ -237,7 +237,43 @@
   transform: translate(-50%, 0) scale(1);
 }
 
-/* Placement: below the dot (Colombo — keeps clear of Chennai) */
+/* Placement: above and shifted right (USA, Chennai) */
+.hub-anchor--above-right .hub-card {
+  left: -18px;
+  bottom: 18px;
+  transform: translate(0, 10px) scale(0.95);
+}
+
+.hub-anchor--above-right .hub-card::after {
+  left: 18px;
+  bottom: -6px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.network-map-stage.is-visible .hub-anchor--above-right .hub-card {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* Placement: above and shifted left (Dubai — keeps clear of Chennai) */
+.hub-anchor--above-left .hub-card {
+  right: -18px;
+  bottom: 18px;
+  transform: translate(0, 10px) scale(0.95);
+}
+
+.hub-anchor--above-left .hub-card::after {
+  right: 18px;
+  bottom: -6px;
+  transform: translateX(50%) rotate(45deg);
+}
+
+.network-map-stage.is-visible .hub-anchor--above-left .hub-card {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* Placement: below the dot (centered — Singapore) */
 .hub-anchor--below .hub-card {
   left: 0;
   top: 18px;
@@ -255,7 +291,25 @@
   transform: translate(-50%, 0) scale(1);
 }
 
-/* Placement: below and shifted right (Europe — stays inside left edge) */
+/* Placement: below and shifted left (Colombo — keeps clear of Chennai & Singapore) */
+.hub-anchor--below-left .hub-card {
+  right: -18px;
+  top: 18px;
+  transform: translate(0, -10px) scale(0.95);
+}
+
+.hub-anchor--below-left .hub-card::after {
+  right: 18px;
+  top: -6px;
+  transform: translateX(50%) rotate(-135deg);
+}
+
+.network-map-stage.is-visible .hub-anchor--below-left .hub-card {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* Placement: below and shifted right */
 .hub-anchor--below-right .hub-card {
   left: -18px;
   top: 18px;
@@ -389,37 +443,60 @@
     height: 6px;
   }
 
-  .hub-anchor--above .hub-card {
+  .hub-anchor--above .hub-card,
+  .hub-anchor--above-right .hub-card,
+  .hub-anchor--above-left .hub-card {
     bottom: 10px;
   }
 
-  .hub-anchor--above .hub-card::after {
+  .hub-anchor--above .hub-card::after,
+  .hub-anchor--above-right .hub-card::after,
+  .hub-anchor--above-left .hub-card::after {
     bottom: -4px;
   }
 
-  .hub-anchor--below .hub-card {
+  .hub-anchor--above-right .hub-card {
+    left: -10px;
+  }
+
+  .hub-anchor--above-right .hub-card::after {
+    left: 10px;
+  }
+
+  .hub-anchor--above-left .hub-card {
+    right: -10px;
+  }
+
+  .hub-anchor--above-left .hub-card::after {
+    right: 10px;
+  }
+
+  .hub-anchor--below .hub-card,
+  .hub-anchor--below-left .hub-card,
+  .hub-anchor--below-right .hub-card {
     top: 10px;
-    left: -14px;
-    transform: translate(-50%, -8px) scale(0.95);
   }
 
-  .network-map-stage.is-visible .hub-anchor--below .hub-card {
-    transform: translate(-50%, 0) scale(1);
-  }
-
-  .hub-anchor--below .hub-card::after {
+  .hub-anchor--below .hub-card::after,
+  .hub-anchor--below-left .hub-card::after,
+  .hub-anchor--below-right .hub-card::after {
     top: -4px;
-    left: calc(50% + 14px);
+  }
+
+  .hub-anchor--below-left .hub-card {
+    right: -10px;
+  }
+
+  .hub-anchor--below-left .hub-card::after {
+    right: 10px;
   }
 
   .hub-anchor--below-right .hub-card {
     left: -10px;
-    top: 10px;
   }
 
   .hub-anchor--below-right .hub-card::after {
     left: 10px;
-    top: -4px;
   }
 
   .hub-card__role,

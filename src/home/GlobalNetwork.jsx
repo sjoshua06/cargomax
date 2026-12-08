@@ -48,7 +48,7 @@ function GlobalNetwork() {
           <div className="network-head__right">
             <h2 id="network-heading" className="network-title">
               <span className="network-title__line">
-                <span>Five Hubs, One</span>
+                <span>Six Hubs, One</span>
                 <img
                   src={inlineImages.corridor.src}
                   alt={inlineImages.corridor.alt}
