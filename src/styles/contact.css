@@ -400,8 +400,8 @@
 }
 
 .location-card__gst {
-  font-family: var(--font-mono);
-  font-size: 13px;
+  font-family: var(--font-primary);
+  font-size: 14px;
   color: var(--color-primary);
 }
 

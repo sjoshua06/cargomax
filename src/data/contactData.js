@@ -66,7 +66,7 @@ export const officeLocations = [
     type: "Branch Office",
     address: "No: 36/1, Briyant Nagar, 4th Street West, Tuticorin – 628008",
     gstNo: "TN GST NO: 33AAJCC6463B1ZX",
-    phone: { display: "+91 91761 77653", href: "tel:+919176177653" },
+    phone: { display: "+91 96000 32537", href: "+91 96000 32537" },
     email: companyInfo.email,
     mapUrl:
       "https://www.google.com/maps/search/?api=1&query=36%2F1+Briyant+Nagar+4th+Street+West+Tuticorin+628008",

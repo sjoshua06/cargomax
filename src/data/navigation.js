@@ -34,8 +34,6 @@ export const companyInfo = {
 
 export const socialLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/" }, // TODO: real profile URL
-  { label: "Instagram", href: "https://www.instagram.com/" }, // TODO
-  { label: "Facebook", href: "https://www.facebook.com/" }, // TODO
 ];
 
 export const footerColumns = [

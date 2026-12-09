@@ -14,47 +14,58 @@ export const heroContent = {
   scrollLabel: "Scroll to stay on route",
 };
 
-// Edit each card's `title` and `description` below to update the text on the page.
+// Global Network & Accreditations showcase data (order defines slideshow sequence).
 export const trustedCompanies = {
-  badge: "Trusted by leading companies",
+  eyebrow: "Our Global Network & Accreditations",
+  title: "Connected globally. Trusted professionally.",
   logos: [
     {
-      number: "01",
+      id: "jctrans",
       title: "JCTRANS",
-      description: "We’re a trusted logistics provider with a global reach, proudly registered on JC Trans. Connect with us for reliable and efficient freight forwarding solutions..",
+      classification: "Global Logistics Network Member",
+      description:
+        "We’re a trusted logistics provider with a global reach, proudly registered on JC Trans. Connect with us for reliable and efficient freight forwarding solutions.",
       src: "/images/companies/jctrans.webp",
       width: 444,
       height: 250,
     },
     {
-      number: "02",
+      id: "wcaworld",
       title: "WCAworld",
-      description: "WCAworld is the world’s largest and most powerful network of independent freight forwarders, with over 13,356 member offices in 197 countries worldwide.",
+      classification: "Independent Freight Forwarders Network",
+      description:
+        "WCAworld is the world’s largest and most powerful network of independent freight forwarders, with over 13,356 member offices in 197 countries worldwide.",
       src: "/images/companies/logo_wcaworld.webp",
       width: 350,
       height: 130,
     },
     {
-      number: "03",
+      id: "msme",
       title: "MSME",
-      description: "We’re proud to be an MSME-certified enterprise, dedicated to innovation and growth. Partner with us to experience the dynamism of Indian micro, small, and medium businesses.",
+      classification: "Government of India Certified Enterprise",
+      description:
+        "We’re proud to be an MSME-certified enterprise, dedicated to innovation and growth. Partner with us to experience the dynamism of Indian micro, small, and medium businesses.",
       src: "/images/companies/msme.webp",
       width: 1280,
       height: 540,
     },
     {
-      number: "04",
+      id: "mto",
       title: "MTO",
-      description: "We’re a licensed and MTO-registered transportation company, committed to safe and compliant operations. Count on us for your cargo needs.",
+      classification: "Licensed Multimodal Transport Operator",
+      description:
+        "We’re a licensed and MTO-registered transportation company, committed to safe and compliant operations. Count on us for your cargo needs.",
       src: "/images/companies/mto.webp",
       width: 300,
       height: 300,
       trimBorder: true,
     },
     {
-      number: "05",
+      id: "neptune",
       title: "Neptune Consol",
-      description: "Proudly a registered member of the NEPTUNE Network – Connecting globally for seamless NVOCC & LCL cargo solutions.",
+      classification: "Global NVOCC & LCL Consolidation Network",
+      description:
+        "Proudly a registered member of the NEPTUNE Network – Connecting globally for seamless NVOCC & LCL cargo solutions.",
       src: "/images/companies/neptune.webp",
       width: 531,
       height: 116,
