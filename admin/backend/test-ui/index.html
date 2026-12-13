@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CargoMax Admin — Full API Test Harness</title>
+    <style>
+      :root {
+        --navy: #101f3c;
+        --red: #e53935;
+        --bg: #f3f5f8;
+        --border: #dce2ec;
+        --muted: #5c667a;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: #1e293b;
+        line-height: 1.5;
+      }
+      header {
+        background: var(--navy);
+        color: #fff;
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      header h1 { margin: 0; font-size: 18px; }
+      main {
+        max-width: 1020px;
+        margin: 28px auto;
+        padding: 0 16px;
+        display: grid;
+        gap: 20px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 20px;
+      }
+      .card h2 {
+        margin: 0 0 12px;
+        font-size: 16px;
+        color: var(--navy);
+      }
+      .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
+      label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1; min-width: 180px; }
+      input, select {
+        height: 40px;
+        padding: 0 12px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 14px;
+      }
+      input[type="file"] { padding: 7px 10px; height: auto; background: #fff; }
+      button {
+        height: 40px;
+        padding: 0 18px;
+        border: 0;
+        border-radius: 6px;
+        background: var(--navy);
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.primary { background: var(--red); }
+      button.secondary { background: #475569; }
+      button.sm { height: 30px; padding: 0 10px; font-size: 12px; }
+      button:disabled { opacity: 0.55; cursor: not-allowed; }
+      .hidden { display: none !important; }
+      .status { margin-top: 10px; font-size: 13px; color: var(--muted); }
+      .status.error { color: #b91c1c; font-weight: 600; }
+      .status.ok { color: #15803d; font-weight: 600; }
+      .sheets-list { display: grid; gap: 10px; margin: 14px 0; }
+      .sheet-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: #f8fafc;
+      }
+      .sheet-item label { flex-direction: row; align-items: center; gap: 10px; margin: 0; cursor: pointer; }
+      .sheet-item input[type="checkbox"] { width: 18px; height: 18px; }
+      .badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        color: var(--navy);
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 10px;
+        margin: 12px 0;
+      }
+      .stat-box {
+        padding: 12px;
+        border-radius: 8px;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        text-align: center;
+      }
+      .stat-box strong { display: block; font-size: 22px; color: var(--navy); }
+      .stat-box span { font-size: 12px; color: var(--muted); }
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+      th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+      th { background: #f8fafc; color: var(--navy); }
+      pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 12px;
+        border-radius: 6px;
+        overflow-x: auto;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>CargoMax Admin — API Test Harness</h1>
+      <div id="user-bar" class="hidden">
+        <span id="user-label" style="margin-right:12px;font-size:13px;"></span>
+        <button id="logout-btn" class="secondary" type="button">Log Out</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 0. Public Customer Tracking (no login required) -->
+      <section class="card">
+        <h2>Public Customer Tracking (GET /api/tracking)</h2>
+        <form id="public-tracking-form" class="row">
+          <label>
+            HBL Number or Container Number
+            <input id="public-tracking-q" type="text" required placeholder="e.g. 990100000001 or TSTU2000000" />
+          </label>
+          <button type="submit" class="primary">Track Shipment</button>
+        </form>
+        <p id="public-tracking-status" class="status"></p>
+        <pre id="public-tracking-output" class="hidden"></pre>
+      </section>
+
+      <!-- 1. Login Card -->
+      <section id="login-card" class="card">
+        <h2>1. Employee Login (Supabase Auth)</h2>
+        <form id="login-form" class="row">
+          <label>
+            Email
+            <input id="email" type="email" required placeholder="employee@cargomax.co.in" />
+          </label>
+          <label>
+            Password
+            <input id="password" type="password" required placeholder="••••••••" />
+          </label>
+          <button type="submit" class="primary">Sign In</button>
+        </form>
+        <p id="login-status" class="status"></p>
+      </section>
+
+      <!-- 2. Create Employee User (ADMIN only) -->
+      <section id="admin-card" class="card hidden">
+        <h2>Admin — Create Employee User</h2>
+        <form id="create-user-form" class="row">
+          <label>
+            Full Name
+            <input id="new-name" type="text" required placeholder="Export Employee" />
+          </label>
+          <label>
+            Username
+            <input id="new-username" type="text" required placeholder="export_che" />
+          </label>
+          <label>
+            Email
+            <input id="new-email" type="email" required placeholder="user@cargomax.co.in" />
+          </label>
+          <label>
+            Password (min 8 chars)
+            <input id="new-password" type="password" required minlength="8" placeholder="••••••••" />
+          </label>
+          <label>
+            Role
+            <select id="new-role">
+              <option value="EXPORT">EXPORT</option>
+              <option value="ADMIN">ADMIN</option>
+            </select>
+          </label>
+          <button type="submit" class="primary">Create User</button>
+        </form>
+        <p id="create-user-status" class="status"></p>
+      </section>
+
+      <!-- 3. Upload & Preview Card -->
+      <section id="upload-card" class="card hidden">
+        <h2>2. Upload &amp; Preview Excel Workbook</h2>
+        <div class="row">
+          <label>
+            Operational Location
+            <select id="location-select"></select>
+          </label>
+          <label>
+            Excel File (.xlsx)
+            <input id="excel-file" type="file" accept=".xlsx" />
+          </label>
+          <button id="preview-btn" type="button">Preview Sheets</button>
+        </div>
+        <p id="preview-status" class="status"></p>
+
+        <div id="sheet-selector" class="hidden">
+          <h3 style="margin:18px 0 6px;font-size:14px;">Select Sheets to Process</h3>
+          <div id="sheets-list" class="sheets-list"></div>
+          <button id="process-btn" class="primary" type="button">Process &amp; Upsert Selected Sheets</button>
+          <p id="upload-status" class="status"></p>
+        </div>
+      </section>
+
+      <!-- 4. Results Card -->
+      <section id="results-card" class="card hidden">
+        <h2>3. Batch Results</h2>
+        <div id="batch-meta" class="status"></div>
+        <div id="stats-grid" class="stats-grid"></div>
+        <div id="errors-wrap" class="hidden table-wrap">
+          <h3 style="margin:14px 0 6px;font-size:14px;color:#b91c1c;">Row Errors</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Sheet</th>
+                <th>Row</th>
+                <th>HBL</th>
+                <th>Container</th>
+                <th>Field</th>
+                <th>Message</th>
+              </tr>
+            </thead>
+            <tbody id="errors-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. Employee Shipment Search -->
+      <section id="shipments-card" class="card hidden">
+        <h2>4. Employee Shipment Search (GET /api/shipments)</h2>
+        <form id="shipments-search-form" class="row">
+          <label>
+            Search (HBL or Container)
+            <input id="shipments-q" type="text" placeholder="Leave blank to list latest" />
+          </label>
+          <label>
+            Location
+            <select id="shipments-location">
+              <option value="">All Locations</option>
+            </select>
+          </label>
+          <label>
+            Type
+            <select id="shipments-type">
+              <option value="">All</option>
+              <option value="FCL">FCL</option>
+              <option value="LCL">LCL</option>
+            </select>
+          </label>
+          <button type="submit">Search Shipments</button>
+        </form>
+        <p id="shipments-status" class="status"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>HBL</th>
+                <th>Container</th>
+                <th>Type</th>
+                <th>Location</th>
+                <th>POL</th>
+                <th>Dest</th>
+                <th>Customer</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="shipments-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. Upload History -->
+      <section id="history-card" class="card hidden">
+        <div class="row" style="justify-content:space-between;align-items:center;">
+          <h2 style="margin:0;">5. Upload History (GET /api/uploads)</h2>
+          <button id="refresh-history-btn" class="secondary sm" type="button">Refresh</button>
+        </div>
+        <p id="history-status" class="status"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Location</th>
+                <th>By</th>
+                <th>Status</th>
+                <th>Total</th>
+                <th>Ins</th>
+                <th>Upd</th>
+                <th>Unch</th>
+                <th>Fail</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/test/app.js"></script>
+  </body>
+</html>
