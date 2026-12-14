@@ -11,7 +11,7 @@ export const servicesHeroContent = {
     src: "/images/sp/pic.webp",
     alt: "Aerial view of a multimodal container port, cargo airport runway, and freight highway network at sunset",
     width: 2048,
-    height: 1144,
+    height: 1152,
   },
 };
 
