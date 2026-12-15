@@ -75,8 +75,11 @@ function ShipmentRecordTables({ item, index, total }) {
     ],
     [
       {
-        label: "ETD / ETA Hub",
-        value: formatEtdEta(item.etdMaa, item.etaHub),
+        label: "ETD / ETA Destination",
+        value: formatEtdEta(
+          item.etdMaa,
+          item.etaFinalDestination || item.etaDest
+        ),
       },
       { label: "Feeder Vessel & Voy", value: val(item.feederVesselVoy) },
     ],
