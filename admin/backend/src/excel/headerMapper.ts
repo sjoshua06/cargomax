@@ -69,8 +69,7 @@ export function mapHeaders(headerCells: unknown[]): HeaderMappingResult {
   const seenKeys = new Set<CanonicalFieldKey>();
   const matchedHeaders: string[] = [];
 
-  headerCells.forEach((raw, idx) => {
-    const colIndex = idx + 1; // 1-based ExcelJS column index
+  headerCells.forEach((raw, colIndex) => {
     const normalized = normalizeHeader(raw);
     if (!normalized) return;
 

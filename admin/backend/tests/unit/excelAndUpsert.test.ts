@@ -48,13 +48,13 @@ describe("Excel Workbook & Header Mapping", () => {
     const buffer = fs.readFileSync(MOCK_XLSX_PATH);
     const workbook = await loadWorkbook(buffer);
 
-    const fclSheet = workbook.getWorksheet("FCL 26-27")!;
+    const fclSheet = workbook.getSheet("FCL 26-27")!;
     const fclMap = mapHeaders(extractHeaderCells(fclSheet));
     expect(fclMap.columnMap.size).toBe(28);
     expect(fclMap.matchedHeaders).not.toContain("SHIPPING BILL NO");
     expect(fclMap.matchedHeaders).not.toContain("REMARKS");
 
-    const lclSheet = workbook.getWorksheet("LCL 26-27")!;
+    const lclSheet = workbook.getSheet("LCL 26-27")!;
     const lclMap = mapHeaders(extractHeaderCells(lclSheet));
     expect(lclMap.columnMap.size).toBe(26);
 
@@ -73,11 +73,11 @@ describe("Excel Workbook & Header Mapping", () => {
   it("preserves combined ETD/ETA strings verbatim and parses container suffix", async () => {
     const buffer = fs.readFileSync(MOCK_XLSX_PATH);
     const workbook = await loadWorkbook(buffer);
-    const fclSheet = workbook.getWorksheet("FCL 26-27")!;
+    const fclSheet = workbook.getSheet("FCL 26-27")!;
     const fclMap = mapHeaders(extractHeaderCells(fclSheet));
 
     const parsed = parseSheetRow(
-      fclSheet.getRow(2),
+      fclSheet.rows[1],
       "FCL 26-27",
       2,
       "FCL",

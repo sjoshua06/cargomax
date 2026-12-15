@@ -1,26 +1,60 @@
-import ExcelJS from "exceljs";
+import * as XLSX from "xlsx";
 import { mapHeaders } from "./headerMapper.js";
 import type { SheetPreviewInfo } from "../types/excel.types.js";
 import { AppError } from "../middleware/errorHandler.js";
 
-export async function loadWorkbook(buffer: Buffer): Promise<ExcelJS.Workbook> {
-  const workbook = new ExcelJS.Workbook();
+export interface LoadedSheet {
+  name: string;
+  rows: unknown[][];
+}
+
+export interface LoadedWorkbook {
+  sheets: LoadedSheet[];
+  getSheet(name: string): LoadedSheet | undefined;
+}
+
+export async function loadWorkbook(buffer: Buffer): Promise<LoadedWorkbook> {
+  let wb: XLSX.WorkBook;
   try {
-    await workbook.xlsx.load(buffer as unknown as ArrayBuffer);
+    wb = XLSX.read(buffer, {
+      type: "buffer",
+      cellDates: true,
+      cellNF: false,
+      cellText: false,
+    });
   } catch {
     throw new AppError(400, "Invalid or corrupt Excel (.xlsx) workbook");
   }
 
-  if (workbook.worksheets.length === 0) {
+  if (!wb.SheetNames || wb.SheetNames.length === 0) {
     throw new AppError(400, "Workbook contains no worksheets");
   }
 
-  return workbook;
+  const sheets: LoadedSheet[] = wb.SheetNames.map((name) => {
+    const ws = wb.Sheets[name];
+    const rows = XLSX.utils.sheet_to_json<unknown[]>(ws, {
+      header: 1,
+      defval: null,
+      raw: true,
+      blankrows: false,
+    });
+    return { name, rows };
+  });
+
+  const byName = new Map(sheets.map((s) => [s.name, s]));
+
+  return {
+    sheets,
+    getSheet(name: string) {
+      return byName.get(name);
+    },
+  };
 }
 
-export function isRowEmpty(row: ExcelJS.Row, maxCol: number): boolean {
-  for (let c = 1; c <= maxCol; c++) {
-    const val = row.getCell(c).value;
+export function isRowEmpty(row: unknown[], maxCol: number): boolean {
+  const limit = Math.min(row.length, maxCol);
+  for (let c = 0; c < limit; c++) {
+    const val = row[c];
     if (val !== null && val !== undefined && String(val).trim() !== "") {
       return false;
     }
@@ -28,25 +62,19 @@ export function isRowEmpty(row: ExcelJS.Row, maxCol: number): boolean {
   return true;
 }
 
-export function extractHeaderCells(sheet: ExcelJS.Worksheet): unknown[] {
-  const headerRow = sheet.getRow(1);
-  const maxCol = Math.max(headerRow.cellCount, sheet.columnCount);
-  const cells: unknown[] = [];
-  for (let c = 1; c <= maxCol; c++) {
-    cells.push(headerRow.getCell(c).value);
-  }
-  return cells;
+export function extractHeaderCells(sheet: LoadedSheet): unknown[] {
+  return sheet.rows[0] ?? [];
 }
 
-export function previewWorkbook(workbook: ExcelJS.Workbook): SheetPreviewInfo[] {
-  return workbook.worksheets.map((sheet) => {
+export function previewWorkbook(workbook: LoadedWorkbook): SheetPreviewInfo[] {
+  return workbook.sheets.map((sheet) => {
     const headerCells = extractHeaderCells(sheet);
     const mapping = mapHeaders(headerCells);
     const maxCol = headerCells.length;
 
     let rowCount = 0;
-    for (let r = 2; r <= sheet.rowCount; r++) {
-      if (!isRowEmpty(sheet.getRow(r), maxCol)) {
+    for (let r = 1; r < sheet.rows.length; r++) {
+      if (!isRowEmpty(sheet.rows[r], maxCol)) {
         rowCount++;
       }
     }

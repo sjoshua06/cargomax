@@ -18,8 +18,8 @@ const uploadMiddleware = multer({
   limits: { fileSize: env.maxUploadBytes },
   fileFilter: (_req, file, cb) => {
     const lower = file.originalname.toLowerCase();
-    if (!lower.endsWith(".xlsx")) {
-      cb(new AppError(400, "Only .xlsx Excel workbooks are supported"));
+    if (!lower.endsWith(".xlsx") && !lower.endsWith(".xls")) {
+      cb(new AppError(400, "Only .xlsx or .xls Excel workbooks are supported"));
       return;
     }
     cb(null, true);
