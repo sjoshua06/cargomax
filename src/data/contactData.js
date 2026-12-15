@@ -78,7 +78,7 @@ export const officeLocations = [
     address:
       "35, Flat No. B-1, Second Floor, Katha No. 468/3, 2nd C Main, B. Channasandra Village, Kasturinagar, Bangalore – 560043",
     gstNo: null,
-    phone: null,
+    phone: { display: "9620248344", href: "tel:+9620248344" },
     email: companyInfo.email,
     mapUrl:
       "https://www.google.com/maps/search/?api=1&query=35+2nd+C+Main+B+Channasandra+Kasturinagar+Bangalore+560043",
@@ -90,7 +90,7 @@ export const officeLocations = [
     address:
       "Plot No. 66, Shop No. 127, First Floor, Sector - 11, Hilton Center, CBD Belapur, Navi Mumbai – 400614",
     gstNo: "MH GST NO: 27AAJCC6463B1ZQ",
-    phone: null,
+    phone: { display: "+919867902148",href:"tel:+919867902148"},
     email: companyInfo.email,
     mapUrl:
       "https://www.google.com/maps/search/?api=1&query=Plot+66+Sector+11+Hilton+Center+CBD+Belapur+Navi+Mumbai+400614",
