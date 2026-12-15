@@ -53,7 +53,7 @@ export async function processExcelUpload(input: ProcessUploadInput) {
   }
 
   const workbook = await loadWorkbook(buffer);
-  const availableSheetNames = new Set(workbook.worksheets.map((s) => s.name));
+  const availableSheetNames = new Set(workbook.sheets.map((s) => s.name));
 
   for (const sheetName of selectedSheets) {
     if (!availableSheetNames.has(sheetName)) {
@@ -93,7 +93,7 @@ export async function processExcelUpload(input: ProcessUploadInput) {
   const collectedErrors: RowValidationError[] = [];
 
   for (const sheetName of selectedSheets) {
-    const sheet = workbook.getWorksheet(sheetName);
+    const sheet = workbook.getSheet(sheetName);
     if (!sheet) continue;
 
     const headerCells = extractHeaderCells(sheet);
@@ -121,16 +121,17 @@ export async function processExcelUpload(input: ProcessUploadInput) {
     const seenPairsInSheet = new Set<string>();
     const validRows: Array<{ parsed: ParsedRow; port: PortRecord }> = [];
 
-    for (let r = 2; r <= sheet.rowCount; r++) {
-      const excelRow = sheet.getRow(r);
+    for (let r = 1; r < sheet.rows.length; r++) {
+      const excelRow = sheet.rows[r];
       if (isRowEmpty(excelRow, maxCol)) continue;
 
+      const excelRowNumber = r + 1;
       totalRows++;
 
       const parsed = parseSheetRow(
         excelRow,
         sheetName,
-        r,
+        excelRowNumber,
         mapping.detectedType,
         mapping.columnMap
       );
