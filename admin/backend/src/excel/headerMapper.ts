@@ -26,6 +26,8 @@ const HEADER_ALIASES: Record<string, CanonicalFieldKey> = {
   "HBL NUMBER": "hblNumber",
   "PORT OF LOADING": "portOfLoading",
   PORT: "destinationPort",
+  "FINAL DESTINATION": "finalDestination",
+  "FINAL DESTIANTION": "finalDestination",
   "CONTAINER NO": "containerRaw",
   "FEEDER VESSEL & VOY": "feederVesselVoy",
   "ETD MAA": "etdMaa",
@@ -48,6 +50,9 @@ const HEADER_ALIASES: Record<string, CanonicalFieldKey> = {
   "CARRIER / CO-LOADER NAME": "carrierColoaderName",
   "STUFFING DATE": "stuffingDate",
   "DELIVERY STATUS": "deliveryStatus",
+  "DO RELEASED ON": "doReleasedOn",
+  "D/O RELEASED ON": "doReleasedOn",
+  "DO RELEASE DATE": "doReleasedOn",
   // FCL-only columns:
   "3LEG CONNECTION": "thirdLegConnection",
   "ETD 3RD HUB": "etdThirdHub",

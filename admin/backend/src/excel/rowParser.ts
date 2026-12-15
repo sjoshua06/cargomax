@@ -182,6 +182,7 @@ export function parseSheetRow(
     jobType: toTrimmedString(rawByKey.get("jobType") ?? null),
     customerName: toTrimmedString(rawByKey.get("customerName") ?? null),
     destinationPort: toTrimmedString(rawByKey.get("destinationPort") ?? null),
+    finalDestination: toTrimmedString(rawByKey.get("finalDestination") ?? null),
     portOfLoading: toTrimmedString(rawByKey.get("portOfLoading") ?? null),
     containerRaw,
     containerNumber,
@@ -220,6 +221,7 @@ export function parseSheetRow(
     ),
     etdThirdHub: toTrimmedString(rawByKey.get("etdThirdHub") ?? null),
     deliveryStatus: toTrimmedString(rawByKey.get("deliveryStatus") ?? null),
+    doReleasedOn: toTrimmedString(rawByKey.get("doReleasedOn") ?? null),
     numericErrors,
   };
 }

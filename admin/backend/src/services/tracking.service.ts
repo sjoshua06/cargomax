@@ -7,6 +7,7 @@ export interface PublicTrackingItem {
   shipmentType: "FCL" | "LCL";
   portOfLoading: string;
   destinationPort: string | null;
+  finalDestination: string | null;
   volume: number | null;
   grossWeight: number | null;
   packages: number | null;
@@ -22,6 +23,7 @@ export interface PublicTrackingItem {
   thirdLegConnection: string | null;
   etdThirdHub: string | null;
   latestStatus: string | null;
+  doReleasedOn: string | null;
   statusUpdatedAt: Date | null;
   isSharedLclContainer: boolean;
 }
@@ -52,12 +54,14 @@ export function toPublicTrackingItem(
     third_leg_connection: string | null;
     etd_third_hub: string | null;
     delivery_status: string | null;
+    do_released_on: string | null;
     latest_customer_status: string | null;
     status_updated_at: Date | null;
     shipments: {
       hbl_number: string;
       shipment_type: "FCL" | "LCL";
       destination_port: string | null;
+      final_destination: string | null;
     };
     containers: { container_number: string };
     ports: { name: string };
@@ -71,6 +75,7 @@ export function toPublicTrackingItem(
     shipmentType: row.shipments.shipment_type,
     portOfLoading: row.ports.name,
     destinationPort: maskHblForSharedLcl ? null : row.shipments.destination_port,
+    finalDestination: maskHblForSharedLcl ? null : row.shipments.final_destination,
     volume:
       maskHblForSharedLcl || row.volume === null ? null : Number(row.volume.toString()),
     grossWeight:
@@ -90,6 +95,7 @@ export function toPublicTrackingItem(
     thirdLegConnection: row.third_leg_connection,
     etdThirdHub: row.etd_third_hub,
     latestStatus: row.latest_customer_status ?? row.delivery_status,
+    doReleasedOn: maskHblForSharedLcl ? null : row.do_released_on,
     statusUpdatedAt: row.status_updated_at,
     isSharedLclContainer: maskHblForSharedLcl,
   };
@@ -140,6 +146,7 @@ export async function lookupPublicTracking(
       third_leg_connection: true,
       etd_third_hub: true,
       delivery_status: true,
+      do_released_on: true,
       latest_customer_status: true,
       status_updated_at: true,
       shipments: {
@@ -147,6 +154,7 @@ export async function lookupPublicTracking(
           hbl_number: true,
           shipment_type: true,
           destination_port: true,
+          final_destination: true,
         },
       },
       containers: { select: { container_number: true } },

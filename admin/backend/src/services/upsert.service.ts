@@ -123,6 +123,7 @@ export async function upsertShipmentRow(
     job_type: row.jobType,
     customer_name: row.customerName,
     destination_port: row.destinationPort,
+    final_destination: row.finalDestination,
   };
 
   if (!shipment) {
@@ -192,6 +193,7 @@ export async function upsertShipmentRow(
     third_leg_connection: row.thirdLegConnection,
     etd_third_hub: row.etdThirdHub,
     delivery_status: row.deliveryStatus,
+    do_released_on: row.doReleasedOn,
   };
 
   if (!existingRel) {

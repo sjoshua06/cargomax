@@ -44,19 +44,30 @@ describe("Excel Workbook & Header Mapping", () => {
     });
   });
 
-  it("maps all 27 FCL / 25 LCL approved headers and ignores SHIPPING BILL NO & duplicate REMARKS", async () => {
+  it("maps approved FCL / LCL headers including DO RELEASED ON & FINAL DESTINATION and ignores SHIPPING BILL NO & duplicate REMARKS", async () => {
     const buffer = fs.readFileSync(MOCK_XLSX_PATH);
     const workbook = await loadWorkbook(buffer);
 
     const fclSheet = workbook.getWorksheet("FCL 26-27")!;
     const fclMap = mapHeaders(extractHeaderCells(fclSheet));
-    expect(fclMap.columnMap.size).toBe(27);
+    expect(fclMap.columnMap.size).toBe(28);
     expect(fclMap.matchedHeaders).not.toContain("SHIPPING BILL NO");
     expect(fclMap.matchedHeaders).not.toContain("REMARKS");
 
     const lclSheet = workbook.getWorksheet("LCL 26-27")!;
     const lclMap = mapHeaders(extractHeaderCells(lclSheet));
-    expect(lclMap.columnMap.size).toBe(25);
+    expect(lclMap.columnMap.size).toBe(26);
+
+    const customMap = mapHeaders([
+      "HBL NUMBER",
+      "CONTAINER NO",
+      "PORT OF LOADING",
+      "PORT",
+      "FINAL DESTINATION",
+      "DO RELEASED ON",
+    ]);
+    expect(customMap.matchedHeaders).toContain("FINAL DESTINATION");
+    expect(customMap.matchedHeaders).toContain("DO RELEASED ON");
   });
 
   it("preserves combined ETD/ETA strings verbatim and parses container suffix", async () => {

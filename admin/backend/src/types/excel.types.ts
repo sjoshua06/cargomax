@@ -5,6 +5,7 @@ export type CanonicalFieldKey =
   | "hblNumber"
   | "portOfLoading"
   | "destinationPort"
+  | "finalDestination"
   | "containerRaw"
   | "feederVesselVoy"
   | "etdMaa"
@@ -26,6 +27,7 @@ export type CanonicalFieldKey =
   | "carrierColoaderName"
   | "stuffingDate"
   | "deliveryStatus"
+  | "doReleasedOn"
   | "thirdLegConnection"
   | "etdThirdHub";
 
@@ -55,6 +57,7 @@ export interface ParsedRow {
   jobType: string | null;
   customerName: string | null;
   destinationPort: string | null;
+  finalDestination: string | null;
   portOfLoading: string | null;
   containerRaw: string | null;
   containerNumber: string | null;
@@ -80,6 +83,7 @@ export interface ParsedRow {
   thirdLegConnection: string | null;
   etdThirdHub: string | null;
   deliveryStatus: string | null;
+  doReleasedOn: string | null;
   numericErrors: Array<{ field: string; message: string }>;
 }
 

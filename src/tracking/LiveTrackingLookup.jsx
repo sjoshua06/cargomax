@@ -75,8 +75,11 @@ function ShipmentRecordTables({ item, index, total }) {
     ],
     [
       {
-        label: "ETD / ETA Hub",
-        value: formatEtdEta(item.etdMaa, item.etaHub),
+        label: "ETD / ETA Destination",
+        value: formatEtdEta(
+          item.etdMaa,
+          item.etaFinalDestination || item.etaDest
+        ),
       },
       { label: "Feeder Vessel & Voy", value: val(item.feederVesselVoy) },
     ],
@@ -84,6 +87,16 @@ function ShipmentRecordTables({ item, index, total }) {
       {
         label: "Destination Port",
         value: val(item.destinationPort, maskedText),
+      },
+      {
+        label: "Final Destination",
+        value: val(item.finalDestination, maskedText),
+      },
+    ],
+    [
+      {
+        label: "DO Released Date",
+        value: val(item.doReleasedOn, maskedText),
       },
       { label: "Latest Status", value: val(item.latestStatus, "In Transit") },
     ],

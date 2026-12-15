@@ -21,12 +21,14 @@ describe("Public Tracking Projection & LCL Privacy", () => {
     third_leg_connection: null,
     etd_third_hub: null,
     delivery_status: "IN TRANSIT",
+    do_released_on: "15.05.2026",
     latest_customer_status: null,
     status_updated_at: new Date("2026-04-10T00:00:00.000Z"),
     shipments: {
       hbl_number: "990200000001",
       shipment_type: "LCL" as const,
       destination_port: "LONDON GATEWAY PORT",
+      final_destination: "BIRMINGHAM",
     },
     containers: { container_number: "TSTU2000000" },
     ports: { name: "Chennai" },
@@ -38,6 +40,8 @@ describe("Public Tracking Projection & LCL Privacy", () => {
     expect(item.containerNumber).toBe("TSTU2000000");
     expect(item.portOfLoading).toBe("Chennai");
     expect(item.destinationPort).toBe("LONDON GATEWAY PORT");
+    expect(item.finalDestination).toBe("BIRMINGHAM");
+    expect(item.doReleasedOn).toBe("15.05.2026");
     expect(item.volume).toBe(20.15);
     expect(item.grossWeight).toBe(12037.5);
     expect(item.packages).toBe(11);
@@ -55,6 +59,8 @@ describe("Public Tracking Projection & LCL Privacy", () => {
     const masked = toPublicTrackingItem(sampleRow, true);
     expect(masked.hblNumber).toBeNull();
     expect(masked.destinationPort).toBeNull();
+    expect(masked.finalDestination).toBeNull();
+    expect(masked.doReleasedOn).toBeNull();
     expect(masked.volume).toBeNull();
     expect(masked.grossWeight).toBeNull();
     expect(masked.packages).toBeNull();

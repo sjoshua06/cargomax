@@ -642,6 +642,7 @@ model shipment_containers {
   third_leg_connection   String?
   etd_third_hub          String?
   delivery_status        String?
+  do_released_on         String?
   latest_customer_status String?
   status_updated_at      DateTime?      @db.Timestamptz(6)
   created_at             DateTime       @default(now()) @db.Timestamptz(6)
@@ -669,6 +670,7 @@ model shipments {
   job_type            String?
   customer_name       String?
   destination_port    String?
+  final_destination   String?
   shipment_type       shipment_type
   created_at          DateTime              @default(now()) @db.Timestamptz(6)
   updated_at          DateTime              @default(now()) @db.Timestamptz(6)
